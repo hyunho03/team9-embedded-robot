@@ -1,0 +1,36 @@
+{
+  "trial_id": "fix7_nzrksut5_0001",
+  "stage": "direct-check",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": false,
+  "status": "aborted",
+  "first_trial": true,
+  "recorder_session_id": "field_dc0jtyib",
+  "recorder_ready_monotonic_s": 26464.928522393,
+  "recorder_deadline_monotonic_s": 26763.870894416,
+  "reason": "P1/P2 alignment requires board X 277..320 mm, |Y| <= 8 mm and |yaw| <= 3 deg",
+  "times_monotonic_s": {
+    "trial_requested": 26466.411785234,
+    "camera_snapshot": 26467.364181039
+  },
+  "request_to_plan_s": null,
+  "request_to_prompt_s": null,
+  "human_wait_s": null,
+  "approval_to_command_s": null,
+  "approval_to_change_s": null,
+  "request_to_command_s": null,
+  "request_to_change_s": null,
+  "max_command_interval_s": null,
+  "movement_axis": "elbow_flex",
+  "movement_threshold_rad": 0.0030679615757712823,
+  "fix7_capture": "not_requested",
+  "recorder_exit": 0,
+  "field_archives": [
+    "field_dc0jtyib.zip"
+  ],
+  "field_archive_sha256": {
+    "field_dc0jtyib.zip": "1e1dab9eb99a78c7f2bf62405d6bc1b58c7da44554e567b1d99b913a08d412a2"
+  }
+}

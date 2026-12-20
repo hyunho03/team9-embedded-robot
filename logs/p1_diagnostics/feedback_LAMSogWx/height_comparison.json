@@ -1,0 +1,38 @@
+{
+  "offline_only": true,
+  "units": "mm",
+  "user_estimate_approx_mm": 10,
+  "initial_mesh": 23.609639234043243,
+  "static_box": 20.788,
+  "sources": {
+    "fix7_dakwzhof_0001": {
+      "mesh": 65.58703830002106,
+      "actual": 50,
+      "difference": 15.587038300021064
+    },
+    "fix7_6jhmfi9u_0001": {
+      "mesh": 63.248110427200785,
+      "actual": 45,
+      "difference": 18.248110427200785
+    }
+  },
+  "startup": {
+    "startup_9.5756": {
+      "initial": 23.609639234043243,
+      "minimum": 18.30507563705283,
+      "minimum_time_s": 0.216,
+      "drop": 5.304563596990413,
+      "if_constant_bias_only": 4.695436403009587
+    },
+    "startup_10.5561": {
+      "initial": 23.609639234043243,
+      "minimum": 19.484988972004174,
+      "minimum_time_s": 0.216,
+      "drop": 4.124650262039069,
+      "if_constant_bias_only": 5.875349737960931
+    }
+  },
+  "startup_box_min": 15.563,
+  "static_mesh_minus_approx": 13.609639234043243,
+  "note": "저장된 두 시점의 관측을 사용한 외삽. 일정 오차 가정은 실측 여유나 안전 보증이 아님."
+}

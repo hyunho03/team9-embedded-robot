@@ -1,0 +1,31 @@
+{
+  "start_rad": [
+    -0.14112623248547898,
+    -1.7027186745530618,
+    1.556990499703926,
+    1.248660361338912,
+    1.4327380558851888,
+    -0.04908738521234052
+  ],
+  "waypoints_rad": [
+    [
+      0.0,
+      -1.0,
+      1.25,
+      0.35,
+      0.0,
+      0.43
+    ]
+  ],
+  "start_tolerance_rad": 0.02,
+  "speed_fraction": 0.25,
+  "max_duration_s": 20.0,
+  "minimum_nominal_move_s": 10.4199,
+  "verification_reference": "OK",
+  "verified_on_rig": true,
+  "robot_config_sha256": "d721b48c3c3482761377bc5a85917465e3aaf8f51857c50f96820ac76093b054",
+  "driver_speeds_sha256": "ddb1548ab0ccc43539baa4ba41e6bb06f5ecd3f43eba1471de0fdd8954b762b7",
+  "capture_session_ids": [
+    "field_3kj2_xh7"
+  ]
+}

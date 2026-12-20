@@ -1,0 +1,20 @@
+{
+  "trial_id": "fix7_5bi4uska_0002",
+  "stage": "direct-check",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": false,
+  "status": "unused",
+  "first_trial": false,
+  "recorder_session_id": "field_6cf4weg6",
+  "recorder_ready_monotonic_s": 25897.741579578,
+  "recorder_deadline_monotonic_s": 26196.282648948,
+  "recorder_exit": 1,
+  "field_archives": [
+    "field_6cf4weg6.zip"
+  ],
+  "field_archive_sha256": {
+    "field_6cf4weg6.zip": "941a91eeae304c1b63156f172eb1c0d64f023b140c9a26ae400b87a167dd8735"
+  }
+}

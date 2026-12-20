@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "mode": "absolute_joint_targets_and_rate",
+  "shape": [7],
+  "dtype": "float32",
+  "network_output_bounds": [-1.0, 1.0],
+  "channels": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper",
+    "synchronized joint rate fraction"
+  ],
+  "actor_format": "One of the following saved formats",
+  "actor_source": "advanced_pick_place.aligned.AlignedPolicy",
+  "actor_model": {
+    "format": "aligned_abs_joints_v1",
+    "prediction": "Fit a local weighted polynomial to stored direct-action examples for the episode's initial cube placement. Use the nearest example as the anchor, downweight different approach postures, and add saved offsets and reward-trained coefficients.",
+    "time_gating": "Choose one stored learned target vector using searchsorted over cumulative durations and elapsed physical time, with final-vector saturation.",
+    "duration_seconds": [2.3, 1.1, 1.8, 1.1, 3.8, 1.6, 30.0],
+    "reward_trained_basis": ["final descent", "withdrawal", "gripper closure", "release rate", "lowering rate"],
+    "execution": "All six joint targets, including wrist angles and gripper opening/closing, and the synchronized rate come from the model output. Inference uses saved arrays and numerical regression/time indexing, with no scripted teacher, IK, live success phase, or separate gripper supervisor in the controller."
+  },
+  "ee_actor_model": {
+    "format": "advanced_ee_local_regression_v1",
+    "source": "advanced_pick_place.ee_policy.EEPolicy.ee_action",
+    "actor_output_shape": [12],
+    "actor_output_order": ["grasp_center_x_m", "grasp_center_y_m", "grasp_center_z_m", "jaw_axis_x", "jaw_axis_y", "jaw_axis_z", "approach_axis_x", "approach_axis_y", "approach_axis_z", "gripper_rad", "rate_fraction", "duration_s"],
+    "frame": "baseframe site (base_link)",
+    "jaw_axis": "positive grasp_center rotation x axis",
+    "approach_axis": "negative grasp_center rotation z axis",
+    "fit": "Map cube-relative pickup trajectories into the observed initial cube placement, retain the base frame for placement segments, and perform weighted local linear regression on the saved demonstration representations plus the reward-optimized offsets.",
+    "time_gating": "Use cumulative predicted duration and current physical elapsed time, selecting the right-hand segment on an exact boundary. Clamp each duration to [0.05, 30] seconds and saturate at the final segment.",
+    "control_output": "Project the pose onto the five arm joints via task-independent IK. Send the learned gripper angle as the sixth joint target and the learned rate as the seventh normalized control value."
+  }
+}

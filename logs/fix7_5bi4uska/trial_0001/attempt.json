@@ -1,0 +1,35 @@
+{
+  "trial_id": "fix7_5bi4uska_0001",
+  "stage": "direct-check",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": false,
+  "status": "aborted",
+  "first_trial": true,
+  "recorder_session_id": "field_6imvuw80",
+  "recorder_ready_monotonic_s": 25813.28177727,
+  "recorder_deadline_monotonic_s": 26110.865231257,
+  "reason": "No response from vision/live_pose.py",
+  "times_monotonic_s": {
+    "trial_requested": 25875.995797026
+  },
+  "request_to_plan_s": null,
+  "request_to_prompt_s": null,
+  "human_wait_s": null,
+  "approval_to_command_s": null,
+  "approval_to_change_s": null,
+  "request_to_command_s": null,
+  "request_to_change_s": null,
+  "max_command_interval_s": null,
+  "movement_axis": "elbow_flex",
+  "movement_threshold_rad": 0.0030679615757712823,
+  "fix7_capture": "not_requested",
+  "recorder_exit": 0,
+  "field_archives": [
+    "field_6imvuw80.zip"
+  ],
+  "field_archive_sha256": {
+    "field_6imvuw80.zip": "1639a1e3645b435b9636a765d07f00b12decb6142acdf2ec6165301aa118a818"
+  }
+}

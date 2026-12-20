@@ -1,0 +1,20 @@
+{
+  "trial_id": "fix7_g_s0ygi4_0002",
+  "stage": "direct-check",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": false,
+  "status": "waiting",
+  "first_trial": false,
+  "recorder_session_id": "field_2yf22xyl",
+  "recorder_ready_monotonic_s": 21393.378394941,
+  "recorder_deadline_monotonic_s": 21692.320380464,
+  "recorder_exit": 1,
+  "field_archives": [
+    "field_2yf22xyl.zip"
+  ],
+  "field_archive_sha256": {
+    "field_2yf22xyl.zip": "168d5ed2c909c91e9967a1cdcfbc1e55f5b42055008f4cf5802aff30d9903595"
+  }
+}

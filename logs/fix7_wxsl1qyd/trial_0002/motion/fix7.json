@@ -1,0 +1,52 @@
+{
+  "schema": "fix7_hover_v1",
+  "trial_id": "fix7_wxsl1qyd_0002",
+  "capture_start_s": 19026.641767607,
+  "status": "partial",
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "goal_rad": [
+    0.025426006946643834,
+    -0.4498381711056622,
+    0.7880439513704734,
+    0.5223539295743502,
+    1.6384314418273198,
+    0.42999998234548087
+  ],
+  "cube_reference_mm": [
+    278.4469161615393,
+    -1.8041386712879102
+  ],
+  "cube_reference_yaw_rad": 0.003793939288926883,
+  "before_stamp_s": 18859.36778666,
+  "feedback_before": {
+    "joints_rad": [
+      0.019941750242513337,
+      -0.44638840927472156,
+      0.7992039904884191,
+      0.5338253141842031,
+      1.6321555583103222,
+      0.42184471666855133
+    ],
+    "source_stamp_ns": 1797680570078435424,
+    "read_monotonic_s": 19026.643552118,
+    "age_s": 0.048868977,
+    "estimated_monotonic_s": 19026.594683141
+  },
+  "after_stamp_s": 19026.737159975,
+  "after_read_started_s": 19026.73598867,
+  "after_detection": "ok",
+  "cube_reference_source": "pre_motion_fixed_cube",
+  "feedback_after_error": "No fresh feedback for post-hold photo",
+  "after_sha256": "0ec6a8a4c0db13f646b3914553a9df13f51cc23008218406e8e0ae4dfe4a27bc",
+  "before_sha256": "df7ed8dd7dea4b358038640154ee87936d91644c38d67984214711fd4bb62261",
+  "failed_stage": "synchronization",
+  "reason": "Missing bracketing feedback",
+  "diagnostic_s": 0.16329
+}

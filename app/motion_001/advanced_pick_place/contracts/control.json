@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "implementation": ["advanced_pick_place.control.joint_command", "advanced_pick_place.env.AdvancedEnv.step"],
+  "input": "Seven finite action values, converted to floats and clipped to [-1, 1].",
+  "actual_command": "Six radian targets sent to the named position actuators for each control tick.",
+  "bound_source": "Intersection of the six joint ranges and the matching six position-actuator control ranges.",
+  "target_mapping": "target = low + 0.5 * (action[:6] + 1) * (high - low)",
+  "rate_mapping": "rate = 0.5 * (action[6] + 1)",
+  "rate_caps_rad_per_tick": [0.065, 0.065, 0.065, 0.075, 0.100, 0.060],
+  "slew_limit": "Let delta equal target minus current actuator command. If max(abs(delta) / rate_caps) exceeds rate, multiply all delta values by rate / max(abs(delta) / rate_caps). Clip resulting commands to the effective limits.",
+  "physics": {
+    "time_step_s": 0.002,
+    "steps_per_control_tick": 25,
+    "nominal_control_period_s": 0.05,
+    "actuator_count": 6,
+    "integrator": "implicitfast",
+    "sampling": "Refresh contact geometry after each step and stop a control tick early when the physical scoring rule terminates the episode."
+  },
+  "prepared_joint_positions_rad": [0.0, -1.0, 1.25, 0.35, 0.0, 0.43],
+  "gripper_open_rule_for_scoring": "actual qpos >= 0.31 rad, and complete release also requires no robot-cube contact",
+  "invalid_input": "Reject wrong shape and nonfinite action before advancing physics.",
+  "ee_pose_projection": {
+    "enabled_for": "advanced_ee_local_regression_v1",
+    "implementation": "advanced_pick_place.ee_policy.PoseKinematics",
+    "mapping": "On a new output segment, use bounded damped least-squares to reach the grasp_center position and align requested jaw and approach axes. Seed the initial iteration with measured arm joint angles. Use the best solution over at most 60 iterations, and hold the projected target for that segment.",
+    "isolation": "The solve runs kinematics on a separate MjData buffer. The live environment advances only when it consumes the resulting normalized joint/rate action.",
+    "gripper": "Take the actor's gripper angle in rad independently from the five-joint pose solve.",
+    "rate": "Clip the actor's rate fraction to [0, 1] before encoding.",
+    "diagnostics": ["ee_policy_segment", "ee_policy_output", "ee_projected_position_m", "ee_projected_jaw_axis", "ee_projected_approach_axis", "ee_position_error_m", "ee_jaw_axis_error_rad", "ee_approach_error_rad"]
+  }
+}

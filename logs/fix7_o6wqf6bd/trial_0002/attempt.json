@@ -1,0 +1,20 @@
+{
+  "trial_id": "fix7_o6wqf6bd_0002",
+  "stage": "direct-check",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": false,
+  "status": "unused",
+  "first_trial": false,
+  "recorder_session_id": "field_4jr649x3",
+  "recorder_ready_monotonic_s": 23419.57968175,
+  "recorder_deadline_monotonic_s": 23718.522449664,
+  "recorder_exit": 1,
+  "field_archives": [
+    "field_4jr649x3.zip"
+  ],
+  "field_archive_sha256": {
+    "field_4jr649x3.zip": "d77aea86a53ec1c21ff3c59af19765342d6396c3dd7f0a352d6fa7fe3a6918bc"
+  }
+}

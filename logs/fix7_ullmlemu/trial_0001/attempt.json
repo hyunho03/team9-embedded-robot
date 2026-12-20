@@ -1,0 +1,37 @@
+{
+  "trial_id": "fix7_ullmlemu_0001",
+  "stage": "direct-check",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": false,
+  "status": "completed",
+  "first_trial": true,
+  "recorder_session_id": "field_d50s3mev",
+  "recorder_ready_monotonic_s": 18743.596502806,
+  "recorder_deadline_monotonic_s": 19042.489757638,
+  "times_monotonic_s": {
+    "trial_requested": 18746.716427507,
+    "camera_snapshot": 18748.092739667,
+    "plan_ready": 18755.181606119,
+    "direct_start_recheck": 18755.197636093
+  },
+  "request_to_plan_s": 8.465178612001182,
+  "request_to_prompt_s": null,
+  "human_wait_s": null,
+  "approval_to_command_s": null,
+  "approval_to_change_s": null,
+  "request_to_command_s": null,
+  "request_to_change_s": null,
+  "max_command_interval_s": null,
+  "movement_axis": "elbow_flex",
+  "movement_threshold_rad": 0.0030679615757712823,
+  "fix7_capture": "not_requested",
+  "recorder_exit": 0,
+  "field_archives": [
+    "field_d50s3mev.zip"
+  ],
+  "field_archive_sha256": {
+    "field_d50s3mev.zip": "7a0a623cbb882b12e18e3175bddbc2de52379b79985ee62a100d31a689a16742"
+  }
+}

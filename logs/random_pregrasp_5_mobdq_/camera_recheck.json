@@ -1,0 +1,32 @@
+{
+  "stamp_monotonic_s": 67262.347026895,
+  "frame_id": "base_link",
+  "calibration_status": "registered",
+  "valid": true,
+  "reason": "ok",
+  "window_start_monotonic_s": 67261.473435902,
+  "x_m": 0.2810755142142759,
+  "y_m": 0.005187012529958,
+  "yaw_rad": 0.0035513253136206643,
+  "retried_no_cube": false,
+  "cube_accepted": true,
+  "inference_s": 0.047567903995513916,
+  "inference_device": "cuda:0",
+  "pose_ready_monotonic_s": 67262.405300408,
+  "trial_id": "random_pregrasp_5_mobdq_",
+  "image": "camera_recheck.jpg",
+  "raw_board_pose": [
+    0.2810755142142759,
+    0.005187012529958,
+    0.0035513253136206643
+  ],
+  "board_pose": [
+    0.280005514214,
+    -0.00018298747,
+    0.0035513253136206643
+  ],
+  "camera_xy_offset_mm": [
+    -1.07,
+    -5.37
+  ]
+}

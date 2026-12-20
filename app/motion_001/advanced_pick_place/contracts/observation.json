@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "implementation": "advanced_pick_place.observation.observe",
+  "environment": "advanced_direct_pose_v1",
+  "frame": "MuJoCo baseframe site (base_link)",
+  "dtype": "float32",
+  "shape": [57],
+  "index_ranges": "zero-based, inclusive start, exclusive end",
+  "groups": [
+    {"start": 0, "end": 1, "name": "elapsed", "units": "s", "source": "physics step counter"},
+    {"start": 1, "end": 3, "name": "initial cube x and y", "units": "m", "source": "seeded reset pose"},
+    {"start": 3, "end": 5, "name": "initial cube sin(4*yaw), cos(4*yaw)", "units": "1", "source": "seeded reset yaw in radians, modulo cube quarter-turn symmetry"},
+    {"start": 5, "end": 11, "name": "joint angles", "units": "rad", "source": "MuJoCo qpos"},
+    {"start": 11, "end": 17, "name": "joint angular velocity", "units": "rad/s", "source": "MuJoCo qvel"},
+    {"start": 17, "end": 23, "name": "commanded joint angles", "units": "rad", "source": "MuJoCo actuator controls"},
+    {"start": 23, "end": 26, "name": "cube center xyz", "units": "m", "source": "MuJoCo body position"},
+    {"start": 26, "end": 32, "name": "cube orientation axes", "units": "1", "source": "first two columns of the rotation matrix, one axis at a time"},
+    {"start": 32, "end": 35, "name": "cube linear velocity", "units": "m/s", "source": "MuJoCo body velocity"},
+    {"start": 35, "end": 38, "name": "cube angular velocity", "units": "rad/s", "source": "MuJoCo body velocity"},
+    {"start": 38, "end": 41, "name": "grasp site xyz", "units": "m", "source": "MuJoCo grasp_center site"},
+    {"start": 41, "end": 47, "name": "grasp orientation axes", "units": "1", "source": "first two columns of the site rotation matrix, one axis at a time"},
+    {"start": 47, "end": 48, "name": "gripper pad separation along closure axis", "units": "m", "source": "MuJoCo jaw pad sites"},
+    {"start": 48, "end": 50, "name": "goal minus current cube xy", "units": "m", "source": "fixed goal xy and MuJoCo body position"},
+    {"start": 50, "end": 57, "name": "previous normalized action", "units": "1", "source": "previous control action after bound clipping, zero at reset"}
+  ],
+  "aligned_abs_joints_v1_inference": {
+    "implementation": "advanced_pick_place.aligned.AlignedPolicy.predict",
+    "used_slice": [0, 5],
+    "used_fields": ["elapsed", "initial cube x and y", "initial cube sin(4*yaw), cos(4*yaw)"],
+    "feedback_scope": "The fitted policy is conditioned on the initial exact cube placement and simulation time. Later cube motion, encoder readings and contact evidence are outside the actor's input dependency.",
+    "real_input_status": "Initial base-frame cube xy and yaw are exact reset inputs in simulation. Camera estimation and real timing integration have not been verified."
+  },
+  "advanced_ee_local_regression_v1_inference": {
+    "implementation": "advanced_pick_place.ee_policy.EEPolicy",
+    "actor_used_slice": [0, 5],
+    "ik_seed_slice": [5, 10],
+    "actor_dependencies": "The initial cube xy and encoded yaw condition pose, jaw, rate and duration regression. The elapsed physics clock selects the active output segment.",
+    "ik_seed": "The current five arm joint angles initialize numerical IK at stage transitions. The actor's requested pose and jaw angle use the initial cube placement and clock.",
+    "real_input_status": "Exact initial cube placement and five arm joint encoder readings must be available to the deployed implementation. Camera pose estimation, encoder integration and timing on the physical robot remain unverified."
+  },
+  "privileged_evidence": "Contact relationships, cube footprint, stable support, scored stage history and hold progress remain in simulator reward, evaluation and optional teacher logic."
+}

@@ -1,0 +1,37 @@
+{
+  "trial_id": "fix7_g_s0ygi4_0001",
+  "stage": "direct-check",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": false,
+  "status": "completed",
+  "first_trial": true,
+  "recorder_session_id": "field_gsv1_bfx",
+  "recorder_ready_monotonic_s": 21381.925632961,
+  "recorder_deadline_monotonic_s": 21680.867870276,
+  "times_monotonic_s": {
+    "trial_requested": 21384.197895031,
+    "camera_snapshot": 21385.147835837,
+    "plan_ready": 21391.995980613,
+    "direct_start_recheck": 21392.026407377
+  },
+  "request_to_plan_s": 7.798085581998748,
+  "request_to_prompt_s": null,
+  "human_wait_s": null,
+  "approval_to_command_s": null,
+  "approval_to_change_s": null,
+  "request_to_command_s": null,
+  "request_to_change_s": null,
+  "max_command_interval_s": null,
+  "movement_axis": "elbow_flex",
+  "movement_threshold_rad": 0.0030679615757712823,
+  "fix7_capture": "not_requested",
+  "recorder_exit": 0,
+  "field_archives": [
+    "field_gsv1_bfx.zip"
+  ],
+  "field_archive_sha256": {
+    "field_gsv1_bfx.zip": "b80b44516c71af81f239ba1a07d203d01bbd0fbd2eb9bf84d0aa1b07991dc213"
+  }
+}

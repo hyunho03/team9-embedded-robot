@@ -1,0 +1,20 @@
+{
+  "trial_id": "fix7_dakwzhof_0002",
+  "stage": "direct-hover",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": true,
+  "status": "unused",
+  "first_trial": false,
+  "recorder_session_id": "field_n1tugg1p",
+  "recorder_ready_monotonic_s": 21461.800062099,
+  "recorder_deadline_monotonic_s": 21760.692702886,
+  "recorder_exit": 1,
+  "field_archives": [
+    "field_n1tugg1p.zip"
+  ],
+  "field_archive_sha256": {
+    "field_n1tugg1p.zip": "904470efe7562146ab4bf7e92f20d162bf0845812369568efd73fa437f3d28da"
+  }
+}

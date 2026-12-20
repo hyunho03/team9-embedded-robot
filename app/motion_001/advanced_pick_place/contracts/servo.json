@@ -1,0 +1,80 @@
+{
+  "mode": "policy",
+  "linear_fraction": 0.0,
+  "physics_s": 0.002,
+  "control_s": 0.05,
+  "policy_field": "servo_profile",
+  "selected_by": "EEPolicy.predict",
+  "trace_field": "actor_task_space.policy_servo_fraction",
+  "range": [
+    0.0,
+    1.0
+  ],
+  "meaning": "Mixture of the new command and a linear interpolation from the previous command at each physics tick. An additional actor output alongside the EE pose, jaw, rate and duration.",
+  "ik_priority_profile": {
+    "source": "policy.npz",
+    "values": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        4.0,
+        0.5,
+        0.4,
+        1.0
+      ],
+      [
+        4.0,
+        0.5,
+        0.4,
+        1.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "columns": [
+      "vertical position weight",
+      "jaw-axis weight",
+      "approach-axis weight",
+      "multi-start enabled"
+    ],
+    "purpose": "Convert actor-requested EE poses into bounded joint commands in a five-DOF arm."
+  }
+}

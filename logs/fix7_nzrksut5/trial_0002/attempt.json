@@ -1,0 +1,20 @@
+{
+  "trial_id": "fix7_nzrksut5_0002",
+  "stage": "direct-check",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": false,
+  "status": "unused",
+  "first_trial": false,
+  "recorder_session_id": "field_xe4agdh6",
+  "recorder_ready_monotonic_s": 26468.649114104,
+  "recorder_deadline_monotonic_s": 26767.642399513,
+  "recorder_exit": 1,
+  "field_archives": [
+    "field_xe4agdh6.zip"
+  ],
+  "field_archive_sha256": {
+    "field_xe4agdh6.zip": "d0d0629793449d352840111b1005d94b2997aa07d3bccb6d6449d757fabb4dda"
+  }
+}

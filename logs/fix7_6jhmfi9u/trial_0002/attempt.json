@@ -1,0 +1,20 @@
+{
+  "trial_id": "fix7_6jhmfi9u_0002",
+  "stage": "direct-hover",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": true,
+  "status": "unused",
+  "first_trial": false,
+  "recorder_session_id": "field_40tjm_z7",
+  "recorder_ready_monotonic_s": 23847.705069842,
+  "recorder_deadline_monotonic_s": 24146.294489844,
+  "recorder_exit": 1,
+  "field_archives": [
+    "field_40tjm_z7.zip"
+  ],
+  "field_archive_sha256": {
+    "field_40tjm_z7.zip": "82adcd6e7b1da93777c68d71b0c2119933cf3f18d4d71bad541760bc576f20ec"
+  }
+}

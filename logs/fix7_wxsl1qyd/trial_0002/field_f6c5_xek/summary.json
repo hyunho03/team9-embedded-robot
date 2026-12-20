@@ -1,0 +1,27 @@
+{
+  "status": "interrupted",
+  "counts": {
+    "feedback": 3934,
+    "target": 179
+  },
+  "valid": {
+    "feedback": 3934,
+    "target": 179
+  },
+  "issue_counts": {},
+  "error": null,
+  "ended_utc": "2026-12-19T11:42:50.304057+00:00",
+  "motor_output": false,
+  "ended_unix_ns": 1797680570304103398,
+  "ended_monotonic_ns": 19026820336618,
+  "trial_logs": [
+    {
+      "path": "trial_logs/direct.jsonl",
+      "rows": 387,
+      "terminal_event": "finished"
+    }
+  ],
+  "association_basis": "new coordinator files in selected directory with matching monotonic start and wall mtime; rows within window, not proof of ROS command origin",
+  "trial_log_status": "complete",
+  "outcome": "unscored"
+}

@@ -1,0 +1,301 @@
+{
+  "schema": "field_log_v1",
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "robot_config": {
+    "feedback_topic": "/real/joint_states",
+    "target_topic": "/joint_targets",
+    "driver_node": "/arm_io",
+    "calibrated": true,
+    "max_feedback_age_s": 0.25,
+    "home_rad": [
+      0.0,
+      -1.0,
+      1.25,
+      0.35,
+      0.0,
+      0.43
+    ],
+    "home_tolerance_rad": 0.08,
+    "joints": {
+      "shoulder_pan": {
+        "sign": 1,
+        "offset_rad": 0.0,
+        "min_rad": -1.91986,
+        "max_rad": 1.91986,
+        "max_step_rad": 0.08
+      },
+      "shoulder_lift": {
+        "sign": 1,
+        "offset_rad": 0.0,
+        "min_rad": -1.74533,
+        "max_rad": 1.74533,
+        "max_step_rad": 0.08
+      },
+      "elbow_flex": {
+        "sign": 1,
+        "offset_rad": 0.0,
+        "min_rad": -1.69,
+        "max_rad": 1.69,
+        "max_step_rad": 0.08
+      },
+      "wrist_flex": {
+        "sign": 1,
+        "offset_rad": 0.0,
+        "min_rad": -1.65806,
+        "max_rad": 1.65806,
+        "max_step_rad": 0.09
+      },
+      "wrist_roll": {
+        "sign": 1,
+        "offset_rad": 0.0,
+        "min_rad": -2.74385,
+        "max_rad": 2.84121,
+        "max_step_rad": 0.12
+      },
+      "gripper": {
+        "sign": 1,
+        "offset_rad": 0.0,
+        "min_rad": -0.174533,
+        "max_rad": 1.74533,
+        "max_step_rad": 0.07
+      }
+    },
+    "mapping_stage": "ROS joint angle (driver sign and zero already applied) to motion_001 model angle",
+    "mapping_provenance": "Operator-confirmed identity: ROS joint angles match motion_001",
+    "commissioning": {
+      "rig_id": "team9-lab-rig",
+      "policy_sha256": "e1e08b0c7d5014885fea30c11b44019023904470351071d0d282efd778e64128",
+      "driver_config_sha256": "1231c0d9cf3fb5463edbeab2017c4657ac4e8e6dc6d736cf43811cec7f661958",
+      "camera_config_sha256": "9ab7066633003c72510d81ff763118d86fc2ae9552556e64afb4f6e8dce3e93e"
+    }
+  },
+  "robot_config_path": "/home/tue/JetsonCubeFix7/JetsonCube_V2/config/robot.v1.json",
+  "camera_calibration": {
+    "frame": "robot",
+    "size": [
+      640,
+      480
+    ],
+    "width_mm": 240.0,
+    "height_mm": 240.0,
+    "uv": [
+      [
+        239.86065673828125,
+        118.62065124511719
+      ],
+      [
+        314.30181884765625,
+        117.59707641601562
+      ],
+      [
+        394.103515625,
+        116.26890563964844
+      ],
+      [
+        237.7042236328125,
+        221.41693115234375
+      ],
+      [
+        314.907470703125,
+        221.02435302734375
+      ],
+      [
+        394.52142333984375,
+        220.51206970214844
+      ],
+      [
+        238.716796875,
+        325.9977111816406
+      ],
+      [
+        315.10955810546875,
+        324.62835693359375
+      ],
+      [
+        394.11614990234375,
+        324.6700744628906
+      ]
+    ],
+    "H": [
+      [
+        0.021408305373456223,
+        1.1842531397975413,
+        -41.92395777107662
+      ],
+      [
+        1.5796420486116263,
+        0.004814116715933495,
+        -487.3083388576464
+      ],
+      [
+        3.32874090663353e-05,
+        3.678382081734916e-05,
+        1.0
+      ]
+    ],
+    "lens": null,
+    "targets": [
+      [
+        150.00000000000006,
+        -119.99999999999994
+      ],
+      [
+        150.00000000000006,
+        2.842170943040401e-14
+      ],
+      [
+        150.00000000000006,
+        119.99999999999999
+      ],
+      [
+        270.0,
+        -119.99999999999999
+      ],
+      [
+        270.0,
+        -1.4210854715202004e-14
+      ],
+      [
+        270.00000000000006,
+        119.99999999999996
+      ],
+      [
+        390.0,
+        -120.00000000000001
+      ],
+      [
+        390.0,
+        -4.263256414560601e-14
+      ],
+      [
+        390.0,
+        119.99999999999993
+      ]
+    ],
+    "measured": [
+      [
+        149.99999994127666,
+        -119.99999999999989
+      ],
+      [
+        150.1296267607919,
+        -3.8718758188082205
+      ],
+      [
+        150.00000000882696,
+        119.99999999117314
+      ],
+      [
+        269.39359972138647,
+        -122.47659131127678
+      ],
+      [
+        270.0032875906749,
+        -2.479877362363993
+      ],
+      [
+        270.50508358266103,
+        120.63484646956697
+      ],
+      [
+        390.0,
+        -120.00000000000001
+      ],
+      [
+        389.1786935704751,
+        -1.7208789947688103
+      ],
+      [
+        390.0,
+        120.00000005589614
+      ]
+    ],
+    "check_mm": {
+      "B": 3.874045102136194,
+      "D": 2.5497501487389496,
+      "E": 2.479879541553938,
+      "F": 0.811257952438889,
+      "H": 1.9068216397490723
+    },
+    "feature": "YOLO V2 cube box center, fixed cube on board",
+    "yaw": "CCW from +X toward +Y, degrees mod90, unverified",
+    "board_to_robot": [
+      [
+        5.613347976343136e-17,
+        -0.9999999999999998,
+        390.0
+      ],
+      [
+        0.9999999999999998,
+        2.9040269150165053e-16,
+        -120.00000000000001
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "refs_GIA_mm": [
+      [
+        390.0,
+        -120.0
+      ],
+      [
+        390.0,
+        120.0
+      ],
+      [
+        150.0,
+        -120.0
+      ]
+    ],
+    "reference_residual_mm": [
+      1.4210854715202004e-14,
+      7.105427357601002e-14,
+      8.038873388460929e-14
+    ],
+    "test_offset_mm": [
+      -47.5767562920875,
+      13.4720647801819
+    ]
+  },
+  "camera_calibration_path": "/home/tue/JetsonCubeFix7/JetsonCube_V2/config/camera.json",
+  "policy_sha256": "e1e08b0c7d5014885fea30c11b44019023904470351071d0d282efd778e64128",
+  "policy_hash_scope": "local weight file identity, not evidence of policy execution",
+  "static_reference": false,
+  "annotations": {
+    "tip_gap_mm": null,
+    "reference_model_joints_rad": null,
+    "reference_source": null,
+    "outcome": "unscored",
+    "outcome_source": null,
+    "video_ref": null,
+    "failure_stage": null,
+    "failure_at_s": null,
+    "note": ""
+  },
+  "annotation_scope": "operator-supplied, whole capture; static physical labels require --static",
+  "rig_id": "team9-lab-rig",
+  "started_utc": "2026-12-19T13:33:43.304505+00:00",
+  "started_unix_ns": 1797687223304557521,
+  "started_monotonic_ns": 25679820798645,
+  "trial_log_dir": "/home/tue/JetsonCubeFix7/JetsonCube_V2/logs/fix7_qx68cy1f/trial_0001/motion",
+  "ros_domain_id": "9",
+  "rmw_implementation": "rmw_fastrtps_cpp",
+  "requested_duration_s": 300.0,
+  "motor_output": false,
+  "session_id": "field_y4_go_06",
+  "driver_config": {
+    "path": "/home/tue/JetsonCubeFix7/JetsonCube_V2/config/driver.joints.yaml",
+    "file": "driver_joints.yaml",
+    "sha256": "1231c0d9cf3fb5463edbeab2017c4657ac4e8e6dc6d736cf43811cec7f661958"
+  }
+}

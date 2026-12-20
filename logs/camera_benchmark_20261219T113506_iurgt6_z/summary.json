@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "requested_device": "0",
+  "camera_input": {
+    "source": null,
+    "sensor_id": null
+  },
+  "frames": 100,
+  "accepted_detections": 100,
+  "longest_contiguous_detection_run": 99,
+  "valid_fresh_poses": 85,
+  "environment": {
+    "requested_device": "0",
+    "torch": "2.4.0a0+3bcc3cddb5.nv24.07",
+    "torchvision": "0.19.0a0+48b1edf",
+    "ultralytics": "8.3.253",
+    "opencv": "4.10.0",
+    "numpy": "1.26.4",
+    "cuda": "12.2",
+    "gpu": "Orin"
+  },
+  "camera_sha256": "9ab7066633003c72510d81ff763118d86fc2ae9552556e64afb4f6e8dce3e93e",
+  "inference_device": "cuda:0",
+  "first_fresh_pose_s": 8.202593562000402,
+  "elapsed_s": 13.140548141000181,
+  "median_frame_gap_s": 0.05688548200123478,
+  "gaps_over_0_5_s": 1,
+  "median_inference_s": 0.04843889350013342,
+  "reasons": {
+    "waiting_for_stable_pose": 15,
+    "ok": 85
+  }
+}

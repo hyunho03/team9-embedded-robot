@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fix7 · 정지 자세 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:26px;max-width:1390px;background:#f3f5f6;color:#142b38;font:15px/1.55 system-ui,sans-serif}header,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:26px;letter-spacing:-.8px;margin:0}h2{font-size:16px;margin:0 0 9px}header span,small{color:#466272}section,article{padding:18px;background:white;border:1px solid #d4dee2;border-radius:12px;margin:12px 0}main{display:grid;grid-template-columns:1fr 1fr;gap:14px}canvas,img{display:block;width:100%;border-radius:5px}canvas{cursor:crosshair}button{border:1px solid #a7bdc7;border-radius:6px;background:white;color:#123a48;font:inherit;cursor:pointer;padding:6px 12px}button[aria-pressed=true],#save{background:#104e60;color:white}button:disabled{opacity:.5;cursor:default}.tools{justify-content:flex-start}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:8px 12px;text-align:right;border-bottom:1px solid #dce4e8}th{background:#eef4f6;font-weight:600}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}p{margin:9px 0}.caution{border-left:4px solid #d89522;background:#fff7e6;padding:10px 14px}#trial{font:14px monospace} @media(max-width:800px){main{display:block}body{padding:12px}article{padding:10px}}
+</style>
+<header><h1>정지 자세 비교 <small>fix7</small></h1><span id="trial"></span></header>
+<p>왼쪽 이동 집게와 오른쪽 고정 집게의 이름은 로봇 뒤에서 보는 기준입니다. 사진은 카메라 원본 방향입니다.</p>
+<main><article><h2>01　이동 전 · 큐브 기준 사진</h2><img id="pre" alt="이동 전 카메라"><p id="ref"></p></article>
+<article><h2>02　정지 후 · 패드 중심을 클릭하세요</h2><canvas id="photo" width="640" height="480"></canvas>
+<p><b>＋</b> 평면에 표시한 모델 예측　<b>○</b> 직접 지정한 위치</p>
+<div class="tools" id="tools"><button id="undo">선택 지우기</button><label><input type="checkbox" id="show" checked> 예측 표시</label></div></article></main>
+<section><header><h2>사진과 모델 비교 · mm</h2><button id="save" disabled>측정 JSON 저장</button></header>
+<p class="caution">큐브 검출용 평면 보정을 사용합니다. 집게는 큐브보다 높아서 시차가 생깁니다. 사진 환산값은 참고용이며 로봇의 보정 명령으로 사용하지 마세요. 가려진 점은 비워 두세요.</p>
+<div class="scroll"><table><thead><tr><th>기준점</th><th>목표각 XYZ</th><th>실측각 모델 XYZ</th><th>모델 − 큐브 XY</th><th>사진 환산 XY</th><th>사진 − 모델 XY</th></tr></thead><tbody id="results"></tbody></table></div>
+<p id="sync"></p><small>로봇 기준 +X는 앞쪽, +Y는 왼쪽입니다. 큐브는 이동 전 검출값을 사용합니다. 원본 사진과 관절각은 별도 파일로 보존됩니다.</small></section>
+<script>
+"use strict";
+const d=__FIX7_DATA__;
+const el=id=>document.getElementById(id), c=el("photo"), ctx=c.getContext("2d");
+const names={moving:"이동 패드", fixed:"고정 패드",cube:"큐브 중심",midpoint:"패드 중점",grasp:"집기 기준점"};
+const colors={moving:"#00ffdf",fixed:"#ffb64d",cube:"#ff79c9"}, picks={}, buttons={};
+const H=d.cube_plane_H, [a,b,k,e,f,g,h,i,j]=H.flat();
+const inv=[[f*j-g*i,k*i-b*j,b*g-k*f],[g*h-e*j,a*j-k*h,k*e-a*g],[e*i-f*h,b*h-a*i,a*f-b*e]];
+const map=(m,[x,y])=>{let [u,v,w]=m.map(([p,q,r])=>p*x+q*y+r);if(!Number.isFinite(w)||Math.abs(w)<1e-12)throw Error("유효하지 않은 보정 행렬");return [u/w,v/w]};
+const fmt=p=>p?p.map(n=>n.toFixed(2)).join(" / "):"—";
+const diff=(x,y)=>[x[0]-y[0],x[1]-y[1]];
+const model={...d.model_xyz_mm.measured,cube:d.cube_reference_mm};
+let active="moving", measured={};
+el("trial").textContent=d.trial_id;
+el("pre").src="data:image/jpeg;base64,"+d.before;
+el("ref").textContent="최초 큐브 XY　"+fmt(d.cube_reference_mm)+" mm";
+el("sync").textContent="정지 확인 후 "+((d.after_stamp_s-d.capture_start_s)*1000).toFixed(0)+" ms에 프레임 수신 · 관절 표본 시간차 "+fmt(d.sample_offsets_ms)+" ms · 검출 상태 "+d.after_detection;
+const img=new Image();
+function mark([x,y],name,circle){
+ ctx.lineWidth=2;ctx.strokeStyle=colors[name];ctx.shadowColor="#111";ctx.shadowBlur=3;ctx.beginPath();
+ if(circle)ctx.arc(x,y,6,0,Math.PI*2);
+ else{ctx.moveTo(x-9,y);ctx.lineTo(x+9,y);ctx.moveTo(x,y-9);ctx.lineTo(x,y+9)}
+ ctx.stroke();ctx.shadowBlur=0
+}
+function draw(){
+ if(!img.naturalWidth)return;
+ ctx.drawImage(img,0,0); measured={};
+ for(const name in colors){
+   buttons[name].setAttribute("aria-pressed",String(active===name));
+   if(el("show").checked)mark(map(inv,model[name]),name,false);
+   if(picks[name]){
+     mark(picks[name],name,true);
+     const xy=map(H,picks[name]);
+     measured[name]={pixel:picks[name],plane_xy_mm:xy,apparent_minus_model_mm:diff(xy,model[name])};
+   }
+ }
+ if(measured.moving&&measured.fixed){
+   const xy=measured.moving.plane_xy_mm.map((v,n)=>(v+measured.fixed.plane_xy_mm[n])/2);
+   measured.midpoint={plane_xy_mm:xy,apparent_minus_model_mm:diff(xy,model.midpoint)}
+ }
+ el("results").replaceChildren();
+ for(const name in names){
+   const row=el("results").insertRow();
+   for(const val of [names[name],fmt(d.model_xyz_mm.goal[name]),fmt(model[name]),fmt(diff(model[name],model.cube)),fmt(measured[name]?.plane_xy_mm),fmt(measured[name]?.apparent_minus_model_mm)])row.insertCell().textContent=val;
+ }
+ el("save").disabled=!Object.keys(picks).length
+}
+for(const name in colors){
+ const btn=document.createElement("button");buttons[name]=btn;btn.textContent=names[name];btn.style.borderBottom="4px solid "+colors[name];btn.onclick=()=>{active=name;draw()};el("tools").insertBefore(btn,el("undo"))
+}
+c.onclick=evt=>{const r=c.getBoundingClientRect();picks[active]=[(evt.clientX-r.left)*640/r.width,(evt.clientY-r.top)*480/r.height];draw()};
+el("undo").onclick=()=>{delete picks[active];draw()};el("show").onchange=draw;
+el("save").onclick=()=>{
+ const link=document.createElement("a");
+ const data={trial_id:d.trial_id,after_sha256:d.after_sha256,camera_sha256:d.camera_sha256,plane_only:true,measurements:measured};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ link.href=url;link.download=d.trial_id+"_points.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+img.onload=draw;img.src="data:image/jpeg;base64,"+d.after;
+</script></html>

@@ -1,0 +1,42 @@
+{
+  "trial_id": "fix7_6jhmfi9u_0001",
+  "stage": "direct-hover",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": true,
+  "status": "completed",
+  "first_trial": true,
+  "recorder_session_id": "field_0lcpr1yq",
+  "recorder_ready_monotonic_s": 23642.691710316,
+  "recorder_deadline_monotonic_s": 23941.731153275,
+  "times_monotonic_s": {
+    "trial_requested": 23644.666117035,
+    "camera_snapshot": 23645.531662165,
+    "plan_ready": 23652.011495165,
+    "approval_prompt": 23652.013283068,
+    "approved": 23833.36594238,
+    "direct_start_recheck": 23833.383577776,
+    "torque_acknowledged": 23833.416509863,
+    "first_command": 23833.418671058,
+    "first_joint_change": 23833.788364275
+  },
+  "request_to_plan_s": 7.345378129997698,
+  "request_to_prompt_s": 7.347166032999667,
+  "human_wait_s": 181.35265931200047,
+  "approval_to_command_s": 0.05272867799794767,
+  "approval_to_change_s": 0.42242189499665983,
+  "request_to_command_s": 188.75255402299808,
+  "request_to_change_s": 189.1222472399968,
+  "max_command_interval_s": 0.05672081699958653,
+  "movement_axis": "elbow_flex",
+  "movement_threshold_rad": 0.0030679615757712823,
+  "fix7_capture": "saved",
+  "recorder_exit": 0,
+  "field_archives": [
+    "field_0lcpr1yq.zip"
+  ],
+  "field_archive_sha256": {
+    "field_0lcpr1yq.zip": "5a08e02885d85c644111c5f7cd01820f0fe142d99913f44250b2ae603ff8f7d2"
+  }
+}

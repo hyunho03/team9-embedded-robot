@@ -1,0 +1,34 @@
+<mujoco model="advanced_single_cube_pick_place">
+  <include file="physicai_arm.xml"/>
+  <!-- Elliptic friction and higher tangential impedance limit artificial soft-contact drift.
+       The original mesh, mass, friction coefficients and actuator limits stay in force. -->
+  <option cone="elliptic" impratio="10" tolerance="1e-10"/>
+  <statistic center="0.27 0 0.17" extent="0.65"/>
+  <visual>
+    <headlight diffuse="0.72 0.72 0.72" ambient="0.34 0.34 0.34" specular="0.10 0.10 0.10"/>
+    <rgba haze="0.15 0.22 0.30 1"/>
+    <global azimuth="140" elevation="-24"/>
+  </visual>
+  <asset>
+    <texture type="skybox" name="sky" builtin="gradient" rgb1="0.38 0.50 0.65" rgb2="0.05 0.07 0.10" width="512" height="3072"/>
+    <texture type="2d" name="work_sheet_texture" file="assets/work_sheet_black.png"/>
+    <material name="checker_material" texture="work_sheet_texture" texuniform="false" reflectance="0.06"/>
+    <material name="workstation_material" rgba="0.27 0.29 0.31 1"/>
+    <material name="black_basket_material" rgba="0.035 0.035 0.04 1"/>
+    <material name="white_basket_material" rgba="0.90 0.90 0.88 1"/>
+  </asset>
+  <worldbody>
+    <light pos="0.10 -0.25 1.25" dir="0.15 0.15 -1" directional="true"/>
+    <light pos="0.55 0.35 0.85" dir="-0.25 -0.15 -1" directional="true"/>
+    <camera name="evaluation_view" mode="fixed" pos="0.62 -0.50 0.53"
+            xyaxes="0.83 0.55 0 -0.30 0.45 0.84" fovy="47"/>
+    <!-- Printed target in base_link coordinates. The floor supports the cube. -->
+    <geom name="goal_area" type="box" pos="0.390 0 -0.0039495945" size="0.025 0.025 0.0001"
+          contype="0" conaffinity="0" rgba="0.10 0.38 0.95 0.65" group="2"/>
+    <body name="object_cube" pos="0.300 0 0.0076504055">
+      <freejoint name="object_cube_free"/>
+      <geom name="object_cube_geom" type="box" size="0.0125 0.0125 0.0125" mass="0.011"
+            rgba="0.10 0.75 0.20 1" friction="1.10 0.02 0.001" condim="4"/>
+    </body>
+  </worldbody>
+</mujoco>

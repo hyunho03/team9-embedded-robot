@@ -1,0 +1,19 @@
+{
+  "schema": "grasp_teach_frame_v1",
+  "stage": "open",
+  "image": "open.jpg",
+  "frame_monotonic_ns": 60138402833834,
+  "image_size": [
+    1920,
+    1080
+  ],
+  "detections": {},
+  "detection_image_size": [
+    640,
+    480
+  ],
+  "cube_count": 0,
+  "status": "no_detection",
+  "reason": "cube_missing_or_occluded",
+  "overlay": "open_detections.jpg"
+}

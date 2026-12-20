@@ -1,0 +1,258 @@
+{
+  "run_id": "center_ik_transfer_001",
+  "source_checkpoint": "runs/center_ik_transfer_001/ridge_85_ik.npz",
+  "policy_sha256": "e1e08b0c7d5014885fea30c11b44019023904470351071d0d282efd778e64128",
+  "servo_mode": "policy",
+  "servo_fraction": 0.0,
+  "source_development": "runs/center_ik_transfer_001/ridge_85_development.jsonl",
+  "source_development_sha256": "28a37a472d0f7bfa16ac5596220a6908fada13823d4e8e098c39d6a958b60a79",
+  "rationale": "All 30 identical development poses succeeded with zero preclose contacts. The 0.85 center correction had the lowest mean, median and worst placement error of the two 30/30 center-corrected finalists at the same carry RMS. Opening is learned independently of withdrawal. Longer seating and touchdown tilt are reported separately.",
+  "development": {
+    "common_success_seeds": [
+      41000,
+      41001,
+      41002,
+      41003,
+      41004,
+      41005,
+      41006,
+      41007,
+      41008,
+      41009,
+      41010,
+      41011,
+      41012,
+      41013,
+      41014,
+      41015,
+      41016,
+      41018,
+      41019,
+      48000,
+      48001,
+      48002,
+      48003,
+      48005,
+      48006,
+      48007,
+      48008,
+      48009
+    ],
+    "scope": {
+      "preclose_xy_max_mm": "all measurable matched trials",
+      "preclose_yaw_max_deg": "all measurable matched trials",
+      "carry_ee_rms_mm": "all measurable matched trials",
+      "carry_wrist_rms_deg": "all measurable matched trials",
+      "carry_relative_drift_mm": "all measurable matched trials",
+      "carry_bilateral_pct": "all measurable matched trials",
+      "touchdown_tilt_deg": "three-way common successes",
+      "touchdown_to_hold_start_s": "three-way common successes",
+      "final_xy_error_mm": "three-way common successes",
+      "elapsed_s": "three-way common successes"
+    },
+    "policies": {
+      "baseline": {
+        "successes": 29,
+        "preclose_contacts": 30,
+        "failed_seeds": [
+          48004
+        ],
+        "preclose_xy_max_mm": {
+          "n": 30,
+          "mean": 1.879706963902161,
+          "median": 1.7741009798326304,
+          "max": 5.913802599302617
+        },
+        "preclose_yaw_max_deg": {
+          "n": 30,
+          "mean": 1.8136506193787474,
+          "median": 0.9040622836657849,
+          "max": 9.624375716483561
+        },
+        "carry_ee_rms_mm": {
+          "n": 30,
+          "mean": 2.562191555649903,
+          "median": 2.6822692469047453,
+          "max": 3.211426539728026
+        },
+        "carry_wrist_rms_deg": {
+          "n": 30,
+          "mean": 0.5419202381463868,
+          "median": 0.5681409245142877,
+          "max": 0.6969571023429282
+        },
+        "carry_relative_drift_mm": {
+          "n": 30,
+          "mean": 4.5196729754588425,
+          "median": 4.541138905597334,
+          "max": 6.265516803343525
+        },
+        "carry_bilateral_pct": {
+          "n": 30,
+          "mean": 100.0,
+          "median": 100.0,
+          "max": 100.0
+        },
+        "touchdown_tilt_deg": {
+          "n": 28,
+          "mean": 5.888603127515678,
+          "median": 5.7086564849981425,
+          "max": 11.403718849208046
+        },
+        "touchdown_to_hold_start_s": {
+          "n": 28,
+          "mean": 1.1020714285714286,
+          "median": 1.0630000000000002,
+          "max": 1.338
+        },
+        "final_xy_error_mm": {
+          "n": 28,
+          "mean": 2.2662498852203523,
+          "median": 1.423325493323003,
+          "max": 8.07901533376461
+        },
+        "elapsed_s": {
+          "n": 28,
+          "mean": 9.821142857142858,
+          "median": 9.61,
+          "max": 11.306000000000001
+        }
+      },
+      "approach": {
+        "successes": 28,
+        "preclose_contacts": 2,
+        "failed_seeds": [
+          41017,
+          48004
+        ],
+        "preclose_xy_max_mm": {
+          "n": 30,
+          "mean": 0.017453288491154205,
+          "median": 4.453188940782585e-10,
+          "max": 0.3272740263875222
+        },
+        "preclose_yaw_max_deg": {
+          "n": 30,
+          "mean": 0.007560816718154285,
+          "median": 2.5893251088780143e-08,
+          "max": 0.22284388214773734
+        },
+        "carry_ee_rms_mm": {
+          "n": 30,
+          "mean": 2.5494665747700545,
+          "median": 2.667853112462182,
+          "max": 3.212249663362052
+        },
+        "carry_wrist_rms_deg": {
+          "n": 30,
+          "mean": 0.539313015359932,
+          "median": 0.5593438576915081,
+          "max": 0.695667181089566
+        },
+        "carry_relative_drift_mm": {
+          "n": 30,
+          "mean": 4.534941251141891,
+          "median": 4.671835989801545,
+          "max": 6.13848843280354
+        },
+        "carry_bilateral_pct": {
+          "n": 30,
+          "mean": 100.0,
+          "median": 100.0,
+          "max": 100.0
+        },
+        "touchdown_tilt_deg": {
+          "n": 28,
+          "mean": 5.977463225388144,
+          "median": 5.720613456337402,
+          "max": 11.402786589192562
+        },
+        "touchdown_to_hold_start_s": {
+          "n": 28,
+          "mean": 1.1083571428571428,
+          "median": 1.064,
+          "max": 1.3439999999999994
+        },
+        "final_xy_error_mm": {
+          "n": 28,
+          "mean": 2.6874800514182264,
+          "median": 1.9010805261333832,
+          "max": 8.513565558626901
+        },
+        "elapsed_s": {
+          "n": 28,
+          "mean": 9.821142857142858,
+          "median": 9.61,
+          "max": 11.306000000000001
+        }
+      },
+      "final": {
+        "successes": 30,
+        "preclose_contacts": 0,
+        "failed_seeds": [],
+        "preclose_xy_max_mm": {
+          "n": 30,
+          "mean": 4.3780585844950994e-10,
+          "median": 4.389441531247002e-10,
+          "max": 4.931806037326847e-10
+        },
+        "preclose_yaw_max_deg": {
+          "n": 30,
+          "mean": 2.7193939495614028e-08,
+          "median": 2.629343483991125e-08,
+          "max": 5.219051054569585e-08
+        },
+        "carry_ee_rms_mm": {
+          "n": 30,
+          "mean": 0.035911933186488366,
+          "median": 0.030285811889293544,
+          "max": 0.08601172628029566
+        },
+        "carry_wrist_rms_deg": {
+          "n": 30,
+          "mean": 0.004264844075270354,
+          "median": 0.0030260981139857354,
+          "max": 0.012230782187265135
+        },
+        "carry_relative_drift_mm": {
+          "n": 30,
+          "mean": 0.5940376190660804,
+          "median": 0.5827528390322763,
+          "max": 1.1392186386588699
+        },
+        "carry_bilateral_pct": {
+          "n": 30,
+          "mean": 100.0,
+          "median": 100.0,
+          "max": 100.0
+        },
+        "touchdown_tilt_deg": {
+          "n": 28,
+          "mean": 5.850335598146662,
+          "median": 5.938581664245251,
+          "max": 13.62718832826305
+        },
+        "touchdown_to_hold_start_s": {
+          "n": 28,
+          "mean": 1.752357142857143,
+          "median": 1.911,
+          "max": 2.152
+        },
+        "final_xy_error_mm": {
+          "n": 28,
+          "mean": 2.051560572724931,
+          "median": 2.258832911227093,
+          "max": 4.0694487167439926
+        },
+        "elapsed_s": {
+          "n": 28,
+          "mean": 10.74307142857143,
+          "median": 10.556000000000001,
+          "max": 12.216000000000001
+        }
+      }
+    }
+  },
+  "official_evaluation_at_selection": "not run",
+  "official_requirement": "8/10 coursework, 10/10 to retain the previous official record for model selection"
+}

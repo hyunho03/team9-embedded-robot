@@ -1,0 +1,6 @@
+logs/p1_diagnostics/board_E_20261219T141525_346777Z.json 카메라 단일 지점 오차 비교 {'expected_xy_mm_yaw_deg': (270, 0, 0), 'observed_xy_mm_yaw_deg': (268.68226607514157, 7.068568755935244, 0.203460693359375), 'xy_error_mm': 7.190346789557979, 'yaw_error_deg': 0.203460693359375, 'passed': True}
+기존 E 검증 대비 차이 [-1.4437785066602373, 5.03660526774884, -0.0083160400390625]
+실물 입력 거절 P1/P2 alignment requires board X 277..320 mm, |Y| <= 8 mm and |yaw| <= 3 deg
+실측 좌표 외삽 가상 비교 전용 m m rad [0.2781427698763357, 0.04254296163442461, 0.14390725005963276]
+fix7_nzrksut5_0001 과거 자세 {'static_floor_mm': 20.956, 'startup_floor_mm': 15.725, 'cube_gap_mm': 26.69, 'duration_s': 7.8, 'simulated_screen': {'eligible': False, 'reasons': ['Model floor clearance below the experimental P1/P2 threshold'], 'model_floor_mm': 15.725, 'model_floor_threshold_mm': 23.25, 'wrist_travel_deg': -0.6766431946863364}}
+가상 자세 wrist_flex -0.15 rad {'static_floor_mm': 35.878, 'startup_floor_mm': 29.156, 'cube_gap_mm': 26.69, 'duration_s': 7.8, 'simulated_screen': {'eligible': True, 'reasons': [], 'model_floor_mm': 29.156, 'model_floor_threshold_mm': 23.25, 'wrist_travel_deg': -0.6766432685128119}}

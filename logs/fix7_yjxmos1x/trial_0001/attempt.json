@@ -1,0 +1,37 @@
+{
+  "trial_id": "fix7_yjxmos1x_0001",
+  "stage": "direct-check",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": false,
+  "status": "completed",
+  "first_trial": true,
+  "recorder_session_id": "field_9h5gqq_j",
+  "recorder_ready_monotonic_s": 23136.176916261,
+  "recorder_deadline_monotonic_s": 23435.120162958,
+  "times_monotonic_s": {
+    "trial_requested": 23140.206936446,
+    "camera_snapshot": 23141.071608547,
+    "plan_ready": 23148.097764793,
+    "direct_start_recheck": 23148.134074577
+  },
+  "request_to_plan_s": 7.890828347000934,
+  "request_to_prompt_s": null,
+  "human_wait_s": null,
+  "approval_to_command_s": null,
+  "approval_to_change_s": null,
+  "request_to_command_s": null,
+  "request_to_change_s": null,
+  "max_command_interval_s": null,
+  "movement_axis": "elbow_flex",
+  "movement_threshold_rad": 0.0030679615757712823,
+  "fix7_capture": "not_requested",
+  "recorder_exit": 0,
+  "field_archives": [
+    "field_9h5gqq_j.zip"
+  ],
+  "field_archive_sha256": {
+    "field_9h5gqq_j.zip": "b7e024e477f8889aa5e4c52c4980357c62abb7efa45b0280364fad6686bda575"
+  }
+}

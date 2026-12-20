@@ -1,0 +1,20 @@
+{
+  "trial_id": "fix7_wxsl1qyd_0003",
+  "stage": "direct-hover",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": true,
+  "status": "unused",
+  "first_trial": false,
+  "recorder_session_id": "field_vf6ogq87",
+  "recorder_ready_monotonic_s": 19029.600595024,
+  "recorder_deadline_monotonic_s": 19327.135706008,
+  "recorder_exit": 1,
+  "field_archives": [
+    "field_vf6ogq87.zip"
+  ],
+  "field_archive_sha256": {
+    "field_vf6ogq87.zip": "0d361b60514cc887f907bc2e3e91c38347c68e695571eaf2daf6e3d50d39a6f3"
+  }
+}

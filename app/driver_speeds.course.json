@@ -1,0 +1,12 @@
+{
+  "source": "Week 9 ROS 2 week09_mujoco_ros/config/joints.yaml, course defaults",
+  "control_hz": 30.0,
+  "max_vel_rad_s": {
+    "shoulder_pan": 0.35,
+    "shoulder_lift": 0.35,
+    "elbow_flex": 0.35,
+    "wrist_flex": 0.45,
+    "wrist_roll": 0.55,
+    "gripper": 0.60
+  }
+}

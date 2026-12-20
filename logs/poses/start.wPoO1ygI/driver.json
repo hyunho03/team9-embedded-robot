@@ -1,0 +1,41 @@
+{
+  "expected": {
+    "profile": "baseline",
+    "max_vel_rad_s": {
+      "shoulder_pan": 0.35,
+      "shoulder_lift": 0.35,
+      "elbow_flex": 0.35,
+      "wrist_flex": 0.45,
+      "wrist_roll": 0.55,
+      "gripper": 0.6
+    },
+    "control_hz": 30.0,
+    "publish_hz": 20.0,
+    "sha256": "1231c0d9cf3fb5463edbeab2017c4657ac4e8e6dc6d736cf43811cec7f661958"
+  },
+  "running": {
+    "config_path": "/home/tue/JetsonCubeFix7/JetsonCube_V2/config/driver.joints.yaml",
+    "control_hz": 30.0,
+    "device": "/dev/ttyACM0",
+    "fix4_settled_hold": true,
+    "joint_names": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll",
+      "gripper"
+    ],
+    "max_vel_rad_s": {
+      "elbow_flex": 0.35,
+      "gripper": 0.6,
+      "shoulder_lift": 0.35,
+      "shoulder_pan": 0.35,
+      "wrist_flex": 0.45,
+      "wrist_roll": 0.55
+    },
+    "publish_hz": 20.0,
+    "schema": "running_driver_profile_v1",
+    "sha256": "1231c0d9cf3fb5463edbeab2017c4657ac4e8e6dc6d736cf43811cec7f661958"
+  }
+}

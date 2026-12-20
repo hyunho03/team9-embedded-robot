@@ -1,0 +1,55 @@
+{
+  "camera": "board_E_20261219T141525_346777Z.json",
+  "observed_mm_deg": [
+    268.68226607514157,
+    7.068568755935244,
+    0.203460693359375
+  ],
+  "offline_only": true,
+  "live_motion_permitted": false,
+  "feedback_file": "feedback.json",
+  "start_rad": [
+    -0.06442719309119693,
+    -1.6060778849162662,
+    1.533980787885641,
+    1.0400389741864646,
+    1.6183497312193513,
+    0.42184471666855133
+  ],
+  "scenarios": {
+    "measured_start": {
+      "static_floor_mm": 20.788,
+      "startup_floor_mm": 15.563,
+      "cube_gap_mm": 26.69,
+      "duration_s": 7.8,
+      "simulated_screen": {
+        "eligible": false,
+        "reasons": [
+          "Model floor clearance below the experimental P1/P2 threshold"
+        ],
+        "model_floor_mm": 15.563,
+        "model_floor_threshold_mm": 23.25,
+        "wrist_travel_deg": -0.6766433599491661
+      }
+    },
+    "hypothetical_wrist_flex_minus_0.15_rad": {
+      "static_floor_mm": 35.679,
+      "startup_floor_mm": 28.966,
+      "cube_gap_mm": 26.69,
+      "duration_s": 7.8,
+      "simulated_screen": {
+        "eligible": true,
+        "reasons": [],
+        "model_floor_mm": 28.966,
+        "model_floor_threshold_mm": 23.25,
+        "wrist_travel_deg": -0.6766434331939437
+      }
+    }
+  },
+  "rejection": "P1/P2 alignment requires board X 277..320 mm, |Y| <= 8 mm and |yaw| <= 3 deg",
+  "extrapolated_model_pose_m_rad": [
+    0.2781427698763357,
+    0.04254296163442461,
+    0.14390725005963276
+  ]
+}

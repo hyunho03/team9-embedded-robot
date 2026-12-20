@@ -1,0 +1,17 @@
+{
+  "feedback_topic": "/real/joint_states",
+  "target_topic": "/joint_targets",
+  "driver_node": "/arm_io",
+  "calibrated": false,
+  "max_feedback_age_s": 0.25,
+  "home_rad": [0.0, -1.0, 1.25, 0.35, 0.0, 0.43],
+  "home_tolerance_rad": 0.08,
+  "joints": {
+    "shoulder_pan":  {"sign": 1, "offset_rad": 0.0, "min_rad": -1.91986, "max_rad": 1.91986, "max_step_rad": 0.08},
+    "shoulder_lift": {"sign": 1, "offset_rad": 0.0, "min_rad": -1.74533, "max_rad": 1.74533, "max_step_rad": 0.08},
+    "elbow_flex":    {"sign": 1, "offset_rad": 0.0, "min_rad": -1.69, "max_rad": 1.69, "max_step_rad": 0.08},
+    "wrist_flex":    {"sign": 1, "offset_rad": 0.0, "min_rad": -1.65806, "max_rad": 1.65806, "max_step_rad": 0.09},
+    "wrist_roll":    {"sign": 1, "offset_rad": 0.0, "min_rad": -2.74385, "max_rad": 2.84121, "max_step_rad": 0.12},
+    "gripper":       {"sign": 1, "offset_rad": 0.0, "min_rad": -0.174533, "max_rad": 1.74533, "max_step_rad": 0.07}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "trial_id": "fix7_qx68cy1f_0003",
+  "stage": "direct-check",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": false,
+  "status": "unused",
+  "first_trial": false,
+  "recorder_session_id": "field_gfu99u1b",
+  "recorder_ready_monotonic_s": 25762.370334372,
+  "recorder_deadline_monotonic_s": 26061.313048615,
+  "recorder_exit": 1,
+  "field_archives": [
+    "field_gfu99u1b.zip"
+  ],
+  "field_archive_sha256": {
+    "field_gfu99u1b.zip": "35f9731729c7b85e79b8b586f7956995d54f4b28920720d1f2ba5e107a1fba87"
+  }
+}

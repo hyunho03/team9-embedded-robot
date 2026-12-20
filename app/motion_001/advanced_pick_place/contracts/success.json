@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "sources": ["TERM_PROJECT.pdf, pp. 1-4", "advanced_pick_place.success.TaskTracker", "advanced_pick_place.env.AdvancedEnv.measure"],
+  "units": {"position": "m", "time": "s", "frame": "baseframe site (base_link)"},
+  "cube_edge_m": 0.025,
+  "start_center_xy_m": [[0.270, 0.330], [-0.060, 0.060]],
+  "start_yaw_rad": [-3.141592653589793, 3.141592653589793],
+  "initial_requirements": ["cube on work surface", "empty open gripper", "no robot-cube contact", "no unsafe preparation-pose collision"],
+  "goal_center_xy_m": [0.390, 0.000],
+  "goal_side_m": 0.050,
+  "goal_bounds_xy_m": [[0.365, 0.415], [-0.025, 0.025]],
+  "sequential_evidence": [
+    "Grasp with both jaws on opposing cube faces, the cube between jaws and continuous relative hand-to-cube agreement.",
+    "Raise the entire cube bottom clear of the table while the grasp remains valid.",
+    "Move horizontally while clear of the table with a valid grasp.",
+    "Record touchdown on the physical work surface when the downward-face footprint is inside the target and grasp continuity is valid. The cube can still be tilted or moving.",
+    "Preserve touchdown through floor-supported settling while the footprint stays in the target and horizontal drift stays within the touchdown tolerance. A short solver contact gap requires near-surface geometry and continued robot-cube contact.",
+    "Fully release: measured gripper open with zero robot-cube contact and the cube supported.",
+    "Hold the stably supported and released cube with the complete downward-face footprint inside the target for at least two continuous seconds."
+  ],
+  "required_hold_s": 2.0,
+  "inclusive_deadline_s": 30.0,
+  "evaluation_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "required_complete_successes": 8,
+  "implementation_thresholds": {
+    "physical_sample_interval_s": 0.002,
+    "grasp_dwell_s": 0.15,
+    "contact_evidence_gap_s": 0.02,
+    "max_hand_to_cube_offset_m": 0.025,
+    "max_grasp_slip_m": 0.008,
+    "lift_clearance_m": 0.004,
+    "airborne_xy_transport_distance_m": 0.020,
+    "max_setdown_xy_drift_m": 0.004,
+    "surface_height_tolerance_m": 0.002,
+    "max_stable_hold_tilt_deg": 5.0,
+    "max_hold_speed_m_s": 0.020,
+    "max_hold_angular_speed_rad_s": 0.50,
+    "goal_coordinate_epsilon_m": 1e-9,
+    "duration_epsilon_s": 1e-9
+  },
+  "contact_evidence": "Synchronized MuJoCo geometric contact, opposing cube-face normals, jaw closing state and relative motion; no force magnitude measurement.",
+  "terminal_reasons": ["success", "timeout", "invalid_state", "out_of_bounds", "collision"]
+}

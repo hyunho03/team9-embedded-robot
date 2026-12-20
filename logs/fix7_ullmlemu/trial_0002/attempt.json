@@ -1,0 +1,20 @@
+{
+  "trial_id": "fix7_ullmlemu_0002",
+  "stage": "direct-check",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": false,
+  "status": "waiting",
+  "first_trial": false,
+  "recorder_session_id": "field_jgw_64m3",
+  "recorder_ready_monotonic_s": 18756.546328318,
+  "recorder_deadline_monotonic_s": 19055.488230264,
+  "recorder_exit": 1,
+  "field_archives": [
+    "field_jgw_64m3.zip"
+  ],
+  "field_archive_sha256": {
+    "field_jgw_64m3.zip": "91e755af3d9cfb698e9dfe9fbd6816213cac5ad67f5f275cdf12189f8aa361ec"
+  }
+}

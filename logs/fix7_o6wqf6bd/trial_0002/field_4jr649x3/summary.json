@@ -1,0 +1,21 @@
+{
+  "status": "interrupted",
+  "counts": {
+    "feedback": 702,
+    "target": 0
+  },
+  "valid": {
+    "feedback": 702,
+    "target": 0
+  },
+  "issue_counts": {},
+  "error": null,
+  "ended_utc": "2026-12-19T12:56:38.106573+00:00",
+  "motor_output": false,
+  "ended_unix_ns": 1797684998106618592,
+  "ended_monotonic_ns": 23454622851972,
+  "trial_logs": [],
+  "association_basis": "new coordinator files in selected directory with matching monotonic start and wall mtime; rows within window, not proof of ROS command origin",
+  "trial_log_status": "missing",
+  "outcome": "unscored"
+}

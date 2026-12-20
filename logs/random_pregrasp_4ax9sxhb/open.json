@@ -1,0 +1,19 @@
+{
+  "stamp_monotonic_s": 73037.402149685,
+  "frame_id": "base_link",
+  "calibration_status": "registered",
+  "valid": false,
+  "reason": "no_cube",
+  "retried_no_cube": false,
+  "cube_accepted": false,
+  "inference_s": 0.050178848003270105,
+  "inference_device": "cuda:0",
+  "pose_ready_monotonic_s": 73037.452705602,
+  "read_started_monotonic_s": 73037.400878473,
+  "image_size": [
+    640,
+    480
+  ],
+  "stopped_frame": true,
+  "image": "open.jpg"
+}

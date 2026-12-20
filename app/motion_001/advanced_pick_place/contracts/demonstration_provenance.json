@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "policy_format": "aligned_abs_joints_v1",
+  "historical_data_description": "Prior term_project MuJoCo direct-joint teacher rollouts used for imitation initialization. Selection was re-executed by advanced_pick_place.aligned.examples for this audit.",
+  "data_usage": "Only stored successful episodes that pass target-alignment checks contribute initial pose and direct-action targets. Reward optimization is a separate current training run. Deployment inference uses the saved learned arrays.",
+  "timestamp_scope": "Filesystem last-write is measured on the workspace archives. ZIP member timestamp is recorded verbatim and is not inferred to be the generation time. The provenance metadata does not provide a training run creation timestamp unless its keys below include an explicit timestamp.",
+  "policy_scene_sha256": {
+    "models/advanced_scene.xml": "834af9ca93157a8f1f4757299e3c175d38ae0c254de089d7f9991b05dda39180",
+    "models/physicai_arm.xml": "8fa7871feff34ebff09bac5335ac42078ed87f00106a36b01a484e3926ffdbbc",
+    "models/robot.xml": "a3cfe81ec0a0e4037a4fb45a878f68e3f7a4922abbdce6ed568ac705cfe64393"
+  },
+  "source_count": 4,
+  "selected_count": 174,
+  "official_seed_overlap": [],
+  "training_run_config": "advanced_pick_place/runs/aligned_rl_001/config.json",
+  "training_configuration_selected_seeds_exact_match": true,
+  "sources": [
+    {
+      "path_relative_to_workspace": "term_project/outputs/direct_demonstrations/direct_demo_31000.npz",
+      "sha256": "1e437d38363943bc37f93c25d49e9c51359c879a5accdf82d93e10e3d1d36b26",
+      "embedded_provenance_sha256": "40cc9c8a952ae5f32fe5d1270fe60c404f22fb4ae84b5de7e1be454787dbb861",
+      "size_bytes": 5062524,
+      "filesystem_last_write_utc": "2026-12-01T10:17:02+00:00",
+      "archive_member_timestamp": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "metadata_format": 1,
+      "metadata_source": "physical_direct_joint_target_teacher",
+      "metadata_top_level_keys": [
+        "attempts",
+        "format",
+        "runtime",
+        "source"
+      ],
+      "python": "3.11.14",
+      "mujoco": "3.11.0",
+      "metadata_xml_sha256": {
+        "models/advanced_scene.xml": "834af9ca93157a8f1f4757299e3c175d38ae0c254de089d7f9991b05dda39180",
+        "models/physicai_arm.xml": "8fa7871feff34ebff09bac5335ac42078ed87f00106a36b01a484e3926ffdbbc",
+        "models/robot.xml": "a3cfe81ec0a0e4037a4fb45a878f68e3f7a4922abbdce6ed568ac705cfe64393"
+      },
+      "same_xml_as_current_advanced": true,
+      "attempted_seed_range_inclusive": [
+        31000,
+        31073
+      ],
+      "attempted_count": 74,
+      "successful_source_attempts": 65,
+      "recorded_unique_episodes": 65,
+      "recorded_action_shape": [
+        16653,
+        7
+      ],
+      "selected_count": 36,
+      "selected_seeds": [
+        31001,
+        31003,
+        31004,
+        31006,
+        31008,
+        31009,
+        31012,
+        31021,
+        31022,
+        31023,
+        31024,
+        31035,
+        31036,
+        31037,
+        31038,
+        31040,
+        31042,
+        31043,
+        31044,
+        31046,
+        31047,
+        31048,
+        31049,
+        31051,
+        31052,
+        31053,
+        31054,
+        31056,
+        31058,
+        31060,
+        31061,
+        31062,
+        31065,
+        31068,
+        31069,
+        31072
+      ],
+      "metadata_attempt_pose_min_max_xy_yaw": [
+        [
+          0.2706580159680349,
+          -0.058283802795763805,
+          -3.074397360930258
+        ],
+        [
+          0.328464552959165,
+          0.05963773261351202,
+          3.1152361097719474
+        ]
+      ]
+    },
+    {
+      "path_relative_to_workspace": "term_project/outputs/direct_demonstrations/direct_demo_32000.npz",
+      "sha256": "88a1b839307bcee97f754a1a12e34817128a82a613eaa2f36cffa364970506eb",
+      "embedded_provenance_sha256": "c4aee009abe98ef06b5cc5bd603c483e7695aef6b442fe01b64254fbf9a8cb3e",
+      "size_bytes": 4600446,
+      "filesystem_last_write_utc": "2026-12-01T10:16:51+00:00",
+      "archive_member_timestamp": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "metadata_format": 1,
+      "metadata_source": "physical_direct_joint_target_teacher",
+      "metadata_top_level_keys": [
+        "attempts",
+        "format",
+        "runtime",
+        "source"
+      ],
+      "python": "3.11.14",
+      "mujoco": "3.11.0",
+      "metadata_xml_sha256": {
+        "models/advanced_scene.xml": "834af9ca93157a8f1f4757299e3c175d38ae0c254de089d7f9991b05dda39180",
+        "models/physicai_arm.xml": "8fa7871feff34ebff09bac5335ac42078ed87f00106a36b01a484e3926ffdbbc",
+        "models/robot.xml": "a3cfe81ec0a0e4037a4fb45a878f68e3f7a4922abbdce6ed568ac705cfe64393"
+      },
+      "same_xml_as_current_advanced": true,
+      "attempted_seed_range_inclusive": [
+        32000,
+        32071
+      ],
+      "attempted_count": 72,
+      "successful_source_attempts": 65,
+      "recorded_unique_episodes": 65,
+      "recorded_action_shape": [
+        15044,
+        7
+      ],
+      "selected_count": 47,
+      "selected_seeds": [
+        32000,
+        32001,
+        32002,
+        32003,
+        32005,
+        32006,
+        32007,
+        32008,
+        32009,
+        32010,
+        32011,
+        32013,
+        32017,
+        32018,
+        32019,
+        32020,
+        32021,
+        32022,
+        32024,
+        32026,
+        32028,
+        32031,
+        32032,
+        32035,
+        32036,
+        32038,
+        32041,
+        32042,
+        32043,
+        32044,
+        32045,
+        32046,
+        32047,
+        32053,
+        32055,
+        32056,
+        32057,
+        32058,
+        32059,
+        32062,
+        32063,
+        32064,
+        32065,
+        32067,
+        32068,
+        32069,
+        32071
+      ],
+      "metadata_attempt_pose_min_max_xy_yaw": [
+        [
+          0.2703767762425144,
+          -0.05969167264742243,
+          -3.141440149235176
+        ],
+        [
+          0.3295593852853763,
+          0.05725879783699368,
+          3.0556647258493417
+        ]
+      ]
+    },
+    {
+      "path_relative_to_workspace": "term_project/outputs/direct_demonstrations/direct_demo_33000.npz",
+      "sha256": "bd500673e7988a39394c4d24891e159d9e0c3f8c4562bc55e6edeefabdf20df4",
+      "embedded_provenance_sha256": "3156837e1a97493d3b226e0959eb8e093695111985c1f0a650dbb18a4d37084b",
+      "size_bytes": 5047270,
+      "filesystem_last_write_utc": "2026-12-01T10:17:02+00:00",
+      "archive_member_timestamp": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "metadata_format": 1,
+      "metadata_source": "physical_direct_joint_target_teacher",
+      "metadata_top_level_keys": [
+        "attempts",
+        "format",
+        "runtime",
+        "source"
+      ],
+      "python": "3.11.14",
+      "mujoco": "3.11.0",
+      "metadata_xml_sha256": {
+        "models/advanced_scene.xml": "834af9ca93157a8f1f4757299e3c175d38ae0c254de089d7f9991b05dda39180",
+        "models/physicai_arm.xml": "8fa7871feff34ebff09bac5335ac42078ed87f00106a36b01a484e3926ffdbbc",
+        "models/robot.xml": "a3cfe81ec0a0e4037a4fb45a878f68e3f7a4922abbdce6ed568ac705cfe64393"
+      },
+      "same_xml_as_current_advanced": true,
+      "attempted_seed_range_inclusive": [
+        33000,
+        33072
+      ],
+      "attempted_count": 73,
+      "successful_source_attempts": 65,
+      "recorded_unique_episodes": 65,
+      "recorded_action_shape": [
+        16594,
+        7
+      ],
+      "selected_count": 43,
+      "selected_seeds": [
+        33000,
+        33003,
+        33004,
+        33005,
+        33006,
+        33008,
+        33009,
+        33010,
+        33011,
+        33014,
+        33015,
+        33016,
+        33017,
+        33018,
+        33020,
+        33026,
+        33027,
+        33028,
+        33030,
+        33031,
+        33032,
+        33033,
+        33036,
+        33037,
+        33039,
+        33040,
+        33041,
+        33042,
+        33043,
+        33044,
+        33048,
+        33049,
+        33054,
+        33057,
+        33058,
+        33059,
+        33060,
+        33061,
+        33062,
+        33065,
+        33066,
+        33068,
+        33071
+      ],
+      "metadata_attempt_pose_min_max_xy_yaw": [
+        [
+          0.273120888852139,
+          -0.05947709029800888,
+          -3.126308005330365
+        ],
+        [
+          0.32926225080037536,
+          0.053390190376408464,
+          3.1150355836803865
+        ]
+      ]
+    },
+    {
+      "path_relative_to_workspace": "term_project/outputs/direct_demonstrations/direct_demo_34000.npz",
+      "sha256": "e16f295433faeadd24062cf1c21fe0183a84bc2c8ca5fa6378ac2c41459ff41f",
+      "embedded_provenance_sha256": "79108c6cb9cbe774631174d6b8b751de8aad77b837c63a4a7e582ce7471153e0",
+      "size_bytes": 4596405,
+      "filesystem_last_write_utc": "2026-12-01T10:16:58+00:00",
+      "archive_member_timestamp": [
+        1980,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "metadata_format": 1,
+      "metadata_source": "physical_direct_joint_target_teacher",
+      "metadata_top_level_keys": [
+        "attempts",
+        "format",
+        "runtime",
+        "source"
+      ],
+      "python": "3.11.14",
+      "mujoco": "3.11.0",
+      "metadata_xml_sha256": {
+        "models/advanced_scene.xml": "834af9ca93157a8f1f4757299e3c175d38ae0c254de089d7f9991b05dda39180",
+        "models/physicai_arm.xml": "8fa7871feff34ebff09bac5335ac42078ed87f00106a36b01a484e3926ffdbbc",
+        "models/robot.xml": "a3cfe81ec0a0e4037a4fb45a878f68e3f7a4922abbdce6ed568ac705cfe64393"
+      },
+      "same_xml_as_current_advanced": true,
+      "attempted_seed_range_inclusive": [
+        34000,
+        34073
+      ],
+      "attempted_count": 74,
+      "successful_source_attempts": 65,
+      "recorded_unique_episodes": 65,
+      "recorded_action_shape": [
+        15080,
+        7
+      ],
+      "selected_count": 48,
+      "selected_seeds": [
+        34001,
+        34004,
+        34005,
+        34006,
+        34007,
+        34009,
+        34011,
+        34015,
+        34016,
+        34018,
+        34021,
+        34022,
+        34023,
+        34024,
+        34025,
+        34026,
+        34027,
+        34028,
+        34029,
+        34030,
+        34031,
+        34032,
+        34033,
+        34034,
+        34035,
+        34036,
+        34037,
+        34038,
+        34039,
+        34040,
+        34041,
+        34043,
+        34044,
+        34046,
+        34048,
+        34050,
+        34051,
+        34055,
+        34056,
+        34059,
+        34061,
+        34062,
+        34063,
+        34065,
+        34067,
+        34070,
+        34071,
+        34073
+      ],
+      "metadata_attempt_pose_min_max_xy_yaw": [
+        [
+          0.27110827246272495,
+          -0.05934736397945534,
+          -3.125687939590909
+        ],
+        [
+          0.3297021281112782,
+          0.059430888401034485,
+          3.10672464522081
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+무구동 외삽 전용. 실물 보정 입력 범위 밖. X 270 Y 0 yaw 0. 모델 m, m, rad [0.2804364086729352, 0.03572824901943925, 0.1403561910621211]
+fix7_nzrksut5_0001 기록 자세 {'static_floor_mm': 20.956, 'startup_floor_mm': 15.725, 'cube_gap_mm': 26.73, 'duration_s': 7.75, 'simulated_screen': {'eligible': False, 'reasons': ['Model floor clearance below the experimental P1/P2 threshold'], 'model_floor_mm': 15.725, 'model_floor_threshold_mm': 23.25, 'wrist_travel_deg': 0.6149864749908253}}
+가상 자세 wrist_flex -0.15 rad {'static_floor_mm': 35.878, 'startup_floor_mm': 29.262, 'cube_gap_mm': 26.73, 'duration_s': 7.75, 'simulated_screen': {'eligible': True, 'reasons': [], 'model_floor_mm': 29.262, 'model_floor_threshold_mm': 23.25, 'wrist_travel_deg': 0.6149865169648471}}

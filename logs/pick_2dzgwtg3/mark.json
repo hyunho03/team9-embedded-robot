@@ -1,0 +1,54 @@
+{
+  "schema": "grasp_teach_frame_v1",
+  "stage": "mark",
+  "image": "mark.jpg",
+  "frame_monotonic_ns": 60110991097427,
+  "image_size": [
+    1920,
+    1080
+  ],
+  "detections": {
+    "cube": {
+      "bbox_xyxy_px": [
+        301.28350830078125,
+        260.29132080078125,
+        318.77703857421875,
+        283.43646240234375
+      ],
+      "point_xy_px": [
+        310.0302734375,
+        271.8638916015625
+      ],
+      "confidence": 0.8447008728981018,
+      "keypoint_confidence": null
+    },
+    "tip": {
+      "bbox_xyxy_px": [
+        277.90557861328125,
+        105.32554626464844,
+        344.89373779296875,
+        189.57398986816406
+      ],
+      "point_xy_px": [
+        331.2023620605469,
+        189.78170776367188
+      ],
+      "confidence": 0.9188206195831299,
+      "keypoint_confidence": 0.9272516369819641
+    }
+  },
+  "detection_image_size": [
+    640,
+    480
+  ],
+  "cube_count": 1,
+  "status": "ok",
+  "calibration_status": "registered",
+  "board_xy_mm": [
+    280.9597466680103,
+    3.662871278778939
+  ],
+  "coordinate_frame": "robot",
+  "board_xy_method": "registered_planar_projection_of_cube_box_center",
+  "overlay": "mark_detections.jpg"
+}

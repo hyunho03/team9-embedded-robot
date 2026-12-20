@@ -1,0 +1,27 @@
+{
+  "camera_only": true,
+  "target_mm_deg": [
+    270,
+    0,
+    0
+  ],
+  "frames": {
+    "waiting_for_stable_pose": 15,
+    "ok": 30
+  },
+  "stable_in_spawn": 0,
+  "observed_mm_deg": [
+    268.68226607514157,
+    7.068568755935244,
+    0.203460693359375
+  ],
+  "in_spawn": false,
+  "error_mm_deg": [
+    -1.3177339248584303,
+    7.068568755935244,
+    0.203460693359375
+  ],
+  "p2_input_rejection": "P1/P2 alignment requires board X 277..320 mm, |Y| <= 8 mm and |yaw| <= 3 deg",
+  "utc": "2026-12-19T14:15:25.346777+00:00",
+  "camera_sha256": "9ab7066633003c72510d81ff763118d86fc2ae9552556e64afb4f6e8dce3e93e"
+}

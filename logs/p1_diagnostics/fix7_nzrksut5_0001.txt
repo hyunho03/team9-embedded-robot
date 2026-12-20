@@ -1,0 +1,11 @@
+fix7_nzrksut5_0001 aborted P1/P2 alignment requires board X 277..320 mm, |Y| <= 8 mm and |yaw| <= 3 deg
+원시 X 277.460 mm, Y +6.503 mm, yaw -3.603°
+원시 입력 거절 P1/P2 alignment requires board X 277..320 mm, |Y| <= 8 mm and |yaw| <= 3 deg
+yaw 한도 초과 0.603 °
+가상 비교에만 yaw 0° 가정
+관측 직전 피드백 5개 사용. 가상 모델 입력 (m, m, rad) [0.2869135790307825, 0.04321051482864072, 0.1403561910621211]
+시뮬레이션 전용. 실제 자세 변경 경로 및 실물 이동 승인과 무관합니다.
+기록 자세
+{"static_floor_mm": 20.956, "startup_floor_mm": 15.725, "cube_gap_mm": 26.674, "duration_s": 8.2, "simulated_screen": {"eligible": false, "reasons": ["Model floor clearance below the experimental P1/P2 threshold"], "model_floor_mm": 15.725, "model_floor_threshold_mm": 23.25, "wrist_travel_deg": -0.641358919895647}}
+가상 자세 (wrist_flex −0.15 rad)
+{"static_floor_mm": 35.878, "startup_floor_mm": 29.348, "cube_gap_mm": 26.674, "duration_s": 8.2, "simulated_screen": {"eligible": true, "reasons": [], "model_floor_mm": 29.348, "model_floor_threshold_mm": 23.25, "wrist_travel_deg": -0.641358919895647}}

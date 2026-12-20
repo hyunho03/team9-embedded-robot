@@ -1,0 +1,35 @@
+{
+  "trial_id": "fix7_wxsl1qyd_0001",
+  "stage": "direct-hover",
+  "mode": "dev",
+  "evaluation": false,
+  "elbow_correction": true,
+  "motor_output_requested": true,
+  "status": "aborted",
+  "first_trial": true,
+  "recorder_session_id": "field_2zksmf6z",
+  "recorder_ready_monotonic_s": 18806.936272676,
+  "recorder_deadline_monotonic_s": 19105.829174402,
+  "reason": "No response from vision/live_pose.py",
+  "times_monotonic_s": {
+    "trial_requested": 18808.854480031
+  },
+  "request_to_plan_s": null,
+  "request_to_prompt_s": null,
+  "human_wait_s": null,
+  "approval_to_command_s": null,
+  "approval_to_change_s": null,
+  "request_to_command_s": null,
+  "request_to_change_s": null,
+  "max_command_interval_s": null,
+  "movement_axis": "elbow_flex",
+  "movement_threshold_rad": 0.0030679615757712823,
+  "fix7_capture": "not_requested",
+  "recorder_exit": 0,
+  "field_archives": [
+    "field_2zksmf6z.zip"
+  ],
+  "field_archive_sha256": {
+    "field_2zksmf6z.zip": "9bc0178b2982a237cfbfd10707310dee0e80efd1c65287eab77f9d86b28f4906"
+  }
+}

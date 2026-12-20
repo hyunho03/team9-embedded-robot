@@ -1,0 +1,12 @@
+{
+  "schema": "grasp_teach_frame_v1",
+  "stage": "mark",
+  "status": "captured",
+  "image": "mark.jpg",
+  "frame_monotonic_ns": 56252160917402,
+  "detections": {},
+  "image_size": [
+    1920,
+    1080
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "classes": [
+    {
+      "name": "cube",
+      "point_mode": "box_center",
+      "description": "Advanced 큐브의 전체 Box 중심"
+    },
+    {
+      "name": "tip",
+      "point_mode": "manual",
+      "description": "팀이 정한 도구 끝점."
+    }
+  ],
+  "kpt_shape": [
+    1,
+    3
+  ],
+  "image_size": [
+    640,
+    480
+  ]
+}

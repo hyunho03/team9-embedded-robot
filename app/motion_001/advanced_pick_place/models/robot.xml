@@ -1,0 +1,722 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="so101_new_calib">
+  <compiler angle="radian" meshdir="assets" autolimits="true" />
+  <default>
+    <default class="so101_new_calib">
+      <joint damping="1" frictionloss="0.1" armature="0.005" />
+      <position kp="50" />
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom group="3" />
+      </default>
+    </default>
+  </default>
+  <default>
+    <default class="sts3215">
+      <geom contype="0" conaffinity="0" />
+      <joint damping="0.60" frictionloss="0.052" armature="0.028" />
+      <position kp="998.22" kv="2.731" forcerange="-2.94 2.94" />
+    </default>
+    <default class="backlash">
+      <joint damping="0.01" frictionloss="0" armature="0.01" limited="true" range="-0.008726646259971648 0.008726646259971648" />
+    </default>
+  </default>
+  <worldbody>
+    <body name="base" pos="0 0 0" quat="1 0 0 0" childclass="so101_new_calib">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08" />
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" material="base_motor_holder_so101_v1_material" />
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" material="base_so101_v2_material" />
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 -2.85511e-16 -9.64433e-17 6.12908e-16" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" material="waveshare_mounting_plate_so101_v2_material" />
+      <site group="3" name="baseframe" pos="8.67362e-19 9.55596e-18 3.46945e-18" quat="1 -8.17396e-19 3.78392e-17 2.22045e-16" />
+      <body name="shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="shoulder_pan" type="hinge" range="-1.9198621771937616 1.9198621771937634" class="sts3215" />
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07" />
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+        <geom type="mesh" class="collision" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" material="motor_holder_so101_base_v1_material" />
+        <geom type="mesh" class="collision" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" material="motor_holder_so101_base_v1_material" />
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 -0 8.3163e-34" mesh="rotation_pitch_so101_v1" material="rotation_pitch_so101_v1_material" />
+        <geom type="mesh" class="collision" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 -0 8.3163e-34" mesh="rotation_pitch_so101_v1" material="rotation_pitch_so101_v1_material" />
+        <body name="upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="shoulder_lift" type="hinge" range="-1.7453292519943224 1.7453292519943366" class="sts3215" />
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09" />
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="4.56308e-16 -0.707107 0.707107 -1.37383e-16" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+          <geom type="mesh" class="collision" pos="-0.11257 -0.0155 0.0187" quat="4.56308e-16 -0.707107 0.707107 -1.37383e-16" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" material="upper_arm_so101_v1_material" />
+          <geom type="mesh" class="collision" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" material="upper_arm_so101_v1_material" />
+          <body name="lower_arm" pos="-0.11257 -0.028 1.73763e-16" quat="0.707107 -5.98613e-17 -2.58051e-17 0.707107">
+            <joint axis="0 0 1" name="elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215" />
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08" />
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" material="under_arm_so101_v1_material" />
+            <geom type="mesh" class="collision" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" material="under_arm_so101_v1_material" />
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="3.92687e-16 -1 -1.9186e-15 -6.38378e-16" mesh="motor_holder_so101_wrist_v1" material="motor_holder_so101_wrist_v1_material" />
+            <geom type="mesh" class="collision" pos="-0.0648499 -0.032 0.018" quat="3.92687e-16 -1 -1.9186e-15 -6.38378e-16" mesh="motor_holder_so101_wrist_v1" material="motor_holder_so101_wrist_v1_material" />
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="7.21645e-16 1.56949e-15 1 -3.33067e-16" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+            <geom type="mesh" class="collision" pos="-0.1224 0.0052 0.0187" quat="7.21645e-16 1.56949e-15 1 -3.33067e-16" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+            <body name="wrist" pos="-0.1349 0.0052 3.62355e-17" quat="0.707107 9.58722e-16 -7.51313e-16 -0.707107">
+              <joint axis="0 0 1" name="wrist_flex" type="hinge" range="-1.6580628494556928 1.6580627293335335" class="sts3215" />
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06" />
+              <geom type="mesh" class="visual" pos="8.32667e-17 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="sts3215_03a_no_horn_v1_material" />
+              <geom type="mesh" class="collision" pos="8.32667e-17 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="sts3215_03a_no_horn_v1_material" />
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" material="wrist_roll_pitch_so101_v2_material" />
+              <geom type="mesh" class="collision" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" material="wrist_roll_pitch_so101_v2_material" />
+              <body name="gripper" pos="5.55112e-17 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="wrist_roll" type="hinge" range="-2.7438472969992493 2.841206309382605" class="sts3215" />
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08" />
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 1.66015e-15 6.45094e-15" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+                <geom type="mesh" class="collision" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 1.66015e-15 6.45094e-15" mesh="sts3215_03a_v1" material="sts3215_03a_v1_material" />
+                <geom type="mesh" class="visual" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_01" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_01" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_02" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_02" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_03" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_03" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_04" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_04" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_05" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_05" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_06" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_06" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_07" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_07" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_08" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_08" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_09" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_09" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_10" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_10" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_11" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_11" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_12" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_12" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_13" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_13" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_14" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_14" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_15" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_15" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_16" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_16" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_17" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_17" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_18" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_18" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_19" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_19" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_20" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_20" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_21" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_21" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_22" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_22" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_23" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_23" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_24" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_24" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_25" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_25" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_26" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_26" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_27" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_27" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_28" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_28" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_29" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_29" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_30" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_30" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_31" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_31" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_32" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_32" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_33" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_33" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_34" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_34" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_35" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_35" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_36" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_36" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_37" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_37" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_38" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_38" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_39" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_39" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_40" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_40" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_41" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_41" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_42" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_42" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_43" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_43" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_44" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_44" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_45" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_45" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_46" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_46" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_47" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_47" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_48" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_48" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_49" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_49" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_50" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_50" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_51" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_51" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_52" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_52" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_53" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_53" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_54" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_54" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_55" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_55" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_56" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_56" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_57" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_57" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_58" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_58" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_59" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_59" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_60" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_60" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_61" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_61" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_62" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_62" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_63" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_63" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_64" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_64" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_65" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_65" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_66" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_66" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_67" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_67" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_68" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_68" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_69" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_69" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_70" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_70" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_71" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_71" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_72" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_72" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_73" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_73" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_74" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_74" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_75" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_75" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_76" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_76" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_77" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_77" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_78" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_78" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_79" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_79" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_80" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_80" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_81" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_81" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_82" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_82" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_83" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_83" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_84" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_84" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_85" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_85" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_86" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_86" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_87" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_87" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_88" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_88" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_89" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_89" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_90" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_90" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_91" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_91" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_92" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_92" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_93" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_93" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_94" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_94" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_95" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_95" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_96" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_96" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_97" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_97" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_98" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_98" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_99" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_99" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_100" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_100" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_101" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_101" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_102" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_102" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_103" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_103" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_104" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_104" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_105" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_105" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_106" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_106" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_107" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_107" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_108" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_108" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_109" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_109" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_110" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_110" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_111" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_111" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_112" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_112" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_113" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_113" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_114" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_114" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_115" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_115" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_116" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_116" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_117" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_117" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_118" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_118" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_119" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_119" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_120" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_120" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_121" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_121" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_122" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_122" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_123" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_123" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_124" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_124" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_125" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_125" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_126" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_126" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_127" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_127" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_128" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_128" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_129" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_129" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_130" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_130" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_131" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_131" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_132" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_132" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_133" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_133" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_134" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_134" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_135" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_135" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_136" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_136" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_137" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_137" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_138" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_138" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_139" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_139" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_140" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_140" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_141" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_141" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_142" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_142" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_143" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_143" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_144" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_144" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_145" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_145" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_146" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_146" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_147" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_147" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_148" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_148" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_149" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_149" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_150" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_150" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_151" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_151" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_152" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_152" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_153" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_153" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_154" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_154" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_155" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_155" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_156" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_156" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_157" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_157" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_158" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_158" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_159" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_159" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_160" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_160" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_161" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_161" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_162" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_162" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_163" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_163" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_164" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_164" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_165" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_165" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_166" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_166" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_167" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_167" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_168" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_168" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_169" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_169" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_170" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_170" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_171" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_171" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_172" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_172" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_173" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_173" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_174" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_174" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_175" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_175" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_176" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_176" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_177" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_177" material="wrist_roll_follower_so101_v1_material" />
+                <geom name="fixed_jaw_collision_178" type="mesh" class="collision" pos="8.32667e-17 -0.000218214 0.000949706" quat="0 1 0 0" mesh="fixed_jaw_collision_178" material="wrist_roll_follower_so101_v1_material" />
+                <site group="3" name="gripperframe" pos="-0.0079 -0.000218121 -0.0981274" quat="0.707107 -0 0.707107 -2.37788e-17" />
+                <!-- Center of a 25 mm cube held at the center of the fixed jaw pad. -->
+                <site name="grasp_center" pos="0.0046 -0.000218121 -0.0981274" size="0.001" rgba="0 0 0 0" group="3" />
+                <body name="moving_jaw_so101_v1" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 -1.85362e-08 1.85362e-08">
+                  <joint axis="0 0 1" name="gripper" type="hinge" range="-0.17453297762778586 1.7453291995659765" class="sts3215" />
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07" />
+                  <geom type="mesh" class="visual" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_so101_v1" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_01" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_01" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_02" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_02" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_03" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_03" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_04" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_04" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_05" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_05" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_06" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_06" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_07" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_07" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_08" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_08" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_09" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_09" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_10" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_10" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_11" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_11" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_12" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_12" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_13" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_13" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_14" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_14" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_15" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_15" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_16" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_16" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_17" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_17" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_18" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_18" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_19" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_19" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_20" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_20" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_21" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_21" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_22" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_22" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_23" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_23" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_24" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_24" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_25" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_25" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_26" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_26" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_27" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_27" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_28" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_28" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_29" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_29" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_30" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_30" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_31" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_31" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_32" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_32" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_33" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_33" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_34" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_34" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_35" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_35" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_36" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_36" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_37" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_37" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_38" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_38" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_39" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_39" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_40" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_40" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_41" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_41" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_42" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_42" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_43" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_43" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_44" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_44" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_45" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_45" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_46" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_46" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_47" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_47" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_48" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_48" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_49" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_49" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_50" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_50" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_51" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_51" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_52" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_52" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_53" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_53" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_54" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_54" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_55" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_55" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_56" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_56" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_57" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_57" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_58" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_58" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_59" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_59" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_60" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_60" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_61" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_61" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_62" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_62" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_63" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_63" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_64" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_64" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_65" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_65" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_66" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_66" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_67" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_67" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_68" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_68" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_69" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_69" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_70" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_70" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_71" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_71" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_72" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_72" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_73" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_73" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_74" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_74" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_75" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_75" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_76" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_76" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_77" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_77" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_78" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_78" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_79" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_79" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_80" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_80" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_81" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_81" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_82" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_82" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_83" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_83" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_84" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_84" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_85" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_85" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_86" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_86" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_87" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_87" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_88" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_88" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_89" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_89" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_90" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_90" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_91" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_91" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_92" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_92" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_93" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_93" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_94" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_94" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_95" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_95" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_96" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_96" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_97" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_97" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_98" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_98" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_99" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_99" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_100" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_100" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_101" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_101" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_102" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_102" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_103" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_103" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_104" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_104" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_105" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_105" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_106" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_106" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_107" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_107" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_108" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_108" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_109" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_109" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_110" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_110" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_111" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_111" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_112" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_112" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_113" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_113" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_114" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_114" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_115" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_115" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_116" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_116" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_117" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_117" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_118" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_118" material="moving_jaw_so101_v1_material" />
+                  <geom name="moving_jaw_collision_119" type="mesh" class="collision" pos="-5.55112e-17 -5.55112e-17 0.0189" quat="1 -0 3.00524e-16 -2.00834e-17" mesh="moving_jaw_collision_119" material="moving_jaw_so101_v1_material" />
+                  <site name="moving_fingertip" pos="-0.01029 -0.08195 0.01887" type="sphere" size="0.0025" rgba="1 0 1 1" group="3" />
+                  <!-- Inner pad near the distal end of the moving collision mesh. -->
+                  <site name="moving_jaw_pad" pos="-0.0123 -0.075 0.0189" size="0.001" rgba="0 0 0 0" group="3" />
+                </body>
+                <camera name="front_view" mode="fixed" pos="0.00723152 -0.055 -0.061" quat="0.6588428 0.2439582 0.2689471 -0.6588460" fovy="45.6905" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <asset>
+    <mesh file="waveshare_mounting_plate_so101_v2.stl" />
+    <mesh file="sts3215_03a_v1.stl" />
+    <mesh file="motor_holder_so101_base_v1.stl" />
+    <mesh file="wrist_roll_follower_so101_v1.stl" />
+    <mesh name="fixed_jaw_collision_01" file="gripper_collision/fixed_jaw_collision_01.stl" />
+    <mesh name="fixed_jaw_collision_02" file="gripper_collision/fixed_jaw_collision_02.stl" />
+    <mesh name="fixed_jaw_collision_03" file="gripper_collision/fixed_jaw_collision_03.stl" />
+    <mesh name="fixed_jaw_collision_04" file="gripper_collision/fixed_jaw_collision_04.stl" />
+    <mesh name="fixed_jaw_collision_05" file="gripper_collision/fixed_jaw_collision_05.stl" />
+    <mesh name="fixed_jaw_collision_06" file="gripper_collision/fixed_jaw_collision_06.stl" />
+    <mesh name="fixed_jaw_collision_07" file="gripper_collision/fixed_jaw_collision_07.stl" />
+    <mesh name="fixed_jaw_collision_08" file="gripper_collision/fixed_jaw_collision_08.stl" />
+    <mesh name="fixed_jaw_collision_09" file="gripper_collision/fixed_jaw_collision_09.stl" />
+    <mesh name="fixed_jaw_collision_10" file="gripper_collision/fixed_jaw_collision_10.stl" />
+    <mesh name="fixed_jaw_collision_11" file="gripper_collision/fixed_jaw_collision_11.stl" />
+    <mesh name="fixed_jaw_collision_12" file="gripper_collision/fixed_jaw_collision_12.stl" />
+    <mesh name="fixed_jaw_collision_13" file="gripper_collision/fixed_jaw_collision_13.stl" />
+    <mesh name="fixed_jaw_collision_14" file="gripper_collision/fixed_jaw_collision_14.stl" />
+    <mesh name="fixed_jaw_collision_15" file="gripper_collision/fixed_jaw_collision_15.stl" />
+    <mesh name="fixed_jaw_collision_16" file="gripper_collision/fixed_jaw_collision_16.stl" />
+    <mesh name="fixed_jaw_collision_17" file="gripper_collision/fixed_jaw_collision_17.stl" />
+    <mesh name="fixed_jaw_collision_18" file="gripper_collision/fixed_jaw_collision_18.stl" />
+    <mesh name="fixed_jaw_collision_19" file="gripper_collision/fixed_jaw_collision_19.stl" />
+    <mesh name="fixed_jaw_collision_20" file="gripper_collision/fixed_jaw_collision_20.stl" />
+    <mesh name="fixed_jaw_collision_21" file="gripper_collision/fixed_jaw_collision_21.stl" />
+    <mesh name="fixed_jaw_collision_22" file="gripper_collision/fixed_jaw_collision_22.stl" />
+    <mesh name="fixed_jaw_collision_23" file="gripper_collision/fixed_jaw_collision_23.stl" />
+    <mesh name="fixed_jaw_collision_24" file="gripper_collision/fixed_jaw_collision_24.stl" />
+    <mesh name="fixed_jaw_collision_25" file="gripper_collision/fixed_jaw_collision_25.stl" />
+    <mesh name="fixed_jaw_collision_26" file="gripper_collision/fixed_jaw_collision_26.stl" />
+    <mesh name="fixed_jaw_collision_27" file="gripper_collision/fixed_jaw_collision_27.stl" />
+    <mesh name="fixed_jaw_collision_28" file="gripper_collision/fixed_jaw_collision_28.stl" />
+    <mesh name="fixed_jaw_collision_29" file="gripper_collision/fixed_jaw_collision_29.stl" />
+    <mesh name="fixed_jaw_collision_30" file="gripper_collision/fixed_jaw_collision_30.stl" />
+    <mesh name="fixed_jaw_collision_31" file="gripper_collision/fixed_jaw_collision_31.stl" />
+    <mesh name="fixed_jaw_collision_32" file="gripper_collision/fixed_jaw_collision_32.stl" />
+    <mesh name="fixed_jaw_collision_33" file="gripper_collision/fixed_jaw_collision_33.stl" />
+    <mesh name="fixed_jaw_collision_34" file="gripper_collision/fixed_jaw_collision_34.stl" />
+    <mesh name="fixed_jaw_collision_35" file="gripper_collision/fixed_jaw_collision_35.stl" />
+    <mesh name="fixed_jaw_collision_36" file="gripper_collision/fixed_jaw_collision_36.stl" />
+    <mesh name="fixed_jaw_collision_37" file="gripper_collision/fixed_jaw_collision_37.stl" />
+    <mesh name="fixed_jaw_collision_38" file="gripper_collision/fixed_jaw_collision_38.stl" />
+    <mesh name="fixed_jaw_collision_39" file="gripper_collision/fixed_jaw_collision_39.stl" />
+    <mesh name="fixed_jaw_collision_40" file="gripper_collision/fixed_jaw_collision_40.stl" />
+    <mesh name="fixed_jaw_collision_41" file="gripper_collision/fixed_jaw_collision_41.stl" />
+    <mesh name="fixed_jaw_collision_42" file="gripper_collision/fixed_jaw_collision_42.stl" />
+    <mesh name="fixed_jaw_collision_43" file="gripper_collision/fixed_jaw_collision_43.stl" />
+    <mesh name="fixed_jaw_collision_44" file="gripper_collision/fixed_jaw_collision_44.stl" />
+    <mesh name="fixed_jaw_collision_45" file="gripper_collision/fixed_jaw_collision_45.stl" />
+    <mesh name="fixed_jaw_collision_46" file="gripper_collision/fixed_jaw_collision_46.stl" />
+    <mesh name="fixed_jaw_collision_47" file="gripper_collision/fixed_jaw_collision_47.stl" />
+    <mesh name="fixed_jaw_collision_48" file="gripper_collision/fixed_jaw_collision_48.stl" />
+    <mesh name="fixed_jaw_collision_49" file="gripper_collision/fixed_jaw_collision_49.stl" />
+    <mesh name="fixed_jaw_collision_50" file="gripper_collision/fixed_jaw_collision_50.stl" />
+    <mesh name="fixed_jaw_collision_51" file="gripper_collision/fixed_jaw_collision_51.stl" />
+    <mesh name="fixed_jaw_collision_52" file="gripper_collision/fixed_jaw_collision_52.stl" />
+    <mesh name="fixed_jaw_collision_53" file="gripper_collision/fixed_jaw_collision_53.stl" />
+    <mesh name="fixed_jaw_collision_54" file="gripper_collision/fixed_jaw_collision_54.stl" />
+    <mesh name="fixed_jaw_collision_55" file="gripper_collision/fixed_jaw_collision_55.stl" />
+    <mesh name="fixed_jaw_collision_56" file="gripper_collision/fixed_jaw_collision_56.stl" />
+    <mesh name="fixed_jaw_collision_57" file="gripper_collision/fixed_jaw_collision_57.stl" />
+    <mesh name="fixed_jaw_collision_58" file="gripper_collision/fixed_jaw_collision_58.stl" />
+    <mesh name="fixed_jaw_collision_59" file="gripper_collision/fixed_jaw_collision_59.stl" />
+    <mesh name="fixed_jaw_collision_60" file="gripper_collision/fixed_jaw_collision_60.stl" />
+    <mesh name="fixed_jaw_collision_61" file="gripper_collision/fixed_jaw_collision_61.stl" />
+    <mesh name="fixed_jaw_collision_62" file="gripper_collision/fixed_jaw_collision_62.stl" />
+    <mesh name="fixed_jaw_collision_63" file="gripper_collision/fixed_jaw_collision_63.stl" />
+    <mesh name="fixed_jaw_collision_64" file="gripper_collision/fixed_jaw_collision_64.stl" />
+    <mesh name="fixed_jaw_collision_65" file="gripper_collision/fixed_jaw_collision_65.stl" />
+    <mesh name="fixed_jaw_collision_66" file="gripper_collision/fixed_jaw_collision_66.stl" />
+    <mesh name="fixed_jaw_collision_67" file="gripper_collision/fixed_jaw_collision_67.stl" />
+    <mesh name="fixed_jaw_collision_68" file="gripper_collision/fixed_jaw_collision_68.stl" />
+    <mesh name="fixed_jaw_collision_69" file="gripper_collision/fixed_jaw_collision_69.stl" />
+    <mesh name="fixed_jaw_collision_70" file="gripper_collision/fixed_jaw_collision_70.stl" />
+    <mesh name="fixed_jaw_collision_71" file="gripper_collision/fixed_jaw_collision_71.stl" />
+    <mesh name="fixed_jaw_collision_72" file="gripper_collision/fixed_jaw_collision_72.stl" />
+    <mesh name="fixed_jaw_collision_73" file="gripper_collision/fixed_jaw_collision_73.stl" />
+    <mesh name="fixed_jaw_collision_74" file="gripper_collision/fixed_jaw_collision_74.stl" />
+    <mesh name="fixed_jaw_collision_75" file="gripper_collision/fixed_jaw_collision_75.stl" />
+    <mesh name="fixed_jaw_collision_76" file="gripper_collision/fixed_jaw_collision_76.stl" />
+    <mesh name="fixed_jaw_collision_77" file="gripper_collision/fixed_jaw_collision_77.stl" />
+    <mesh name="fixed_jaw_collision_78" file="gripper_collision/fixed_jaw_collision_78.stl" />
+    <mesh name="fixed_jaw_collision_79" file="gripper_collision/fixed_jaw_collision_79.stl" />
+    <mesh name="fixed_jaw_collision_80" file="gripper_collision/fixed_jaw_collision_80.stl" />
+    <mesh name="fixed_jaw_collision_81" file="gripper_collision/fixed_jaw_collision_81.stl" />
+    <mesh name="fixed_jaw_collision_82" file="gripper_collision/fixed_jaw_collision_82.stl" />
+    <mesh name="fixed_jaw_collision_83" file="gripper_collision/fixed_jaw_collision_83.stl" />
+    <mesh name="fixed_jaw_collision_84" file="gripper_collision/fixed_jaw_collision_84.stl" />
+    <mesh name="fixed_jaw_collision_85" file="gripper_collision/fixed_jaw_collision_85.stl" />
+    <mesh name="fixed_jaw_collision_86" file="gripper_collision/fixed_jaw_collision_86.stl" />
+    <mesh name="fixed_jaw_collision_87" file="gripper_collision/fixed_jaw_collision_87.stl" />
+    <mesh name="fixed_jaw_collision_88" file="gripper_collision/fixed_jaw_collision_88.stl" />
+    <mesh name="fixed_jaw_collision_89" file="gripper_collision/fixed_jaw_collision_89.stl" />
+    <mesh name="fixed_jaw_collision_90" file="gripper_collision/fixed_jaw_collision_90.stl" />
+    <mesh name="fixed_jaw_collision_91" file="gripper_collision/fixed_jaw_collision_91.stl" />
+    <mesh name="fixed_jaw_collision_92" file="gripper_collision/fixed_jaw_collision_92.stl" />
+    <mesh name="fixed_jaw_collision_93" file="gripper_collision/fixed_jaw_collision_93.stl" />
+    <mesh name="fixed_jaw_collision_94" file="gripper_collision/fixed_jaw_collision_94.stl" />
+    <mesh name="fixed_jaw_collision_95" file="gripper_collision/fixed_jaw_collision_95.stl" />
+    <mesh name="fixed_jaw_collision_96" file="gripper_collision/fixed_jaw_collision_96.stl" />
+    <mesh name="fixed_jaw_collision_97" file="gripper_collision/fixed_jaw_collision_97.stl" />
+    <mesh name="fixed_jaw_collision_98" file="gripper_collision/fixed_jaw_collision_98.stl" />
+    <mesh name="fixed_jaw_collision_99" file="gripper_collision/fixed_jaw_collision_99.stl" />
+    <mesh name="fixed_jaw_collision_100" file="gripper_collision/fixed_jaw_collision_100.stl" />
+    <mesh name="fixed_jaw_collision_101" file="gripper_collision/fixed_jaw_collision_101.stl" />
+    <mesh name="fixed_jaw_collision_102" file="gripper_collision/fixed_jaw_collision_102.stl" />
+    <mesh name="fixed_jaw_collision_103" file="gripper_collision/fixed_jaw_collision_103.stl" />
+    <mesh name="fixed_jaw_collision_104" file="gripper_collision/fixed_jaw_collision_104.stl" />
+    <mesh name="fixed_jaw_collision_105" file="gripper_collision/fixed_jaw_collision_105.stl" />
+    <mesh name="fixed_jaw_collision_106" file="gripper_collision/fixed_jaw_collision_106.stl" />
+    <mesh name="fixed_jaw_collision_107" file="gripper_collision/fixed_jaw_collision_107.stl" />
+    <mesh name="fixed_jaw_collision_108" file="gripper_collision/fixed_jaw_collision_108.stl" />
+    <mesh name="fixed_jaw_collision_109" file="gripper_collision/fixed_jaw_collision_109.stl" />
+    <mesh name="fixed_jaw_collision_110" file="gripper_collision/fixed_jaw_collision_110.stl" />
+    <mesh name="fixed_jaw_collision_111" file="gripper_collision/fixed_jaw_collision_111.stl" />
+    <mesh name="fixed_jaw_collision_112" file="gripper_collision/fixed_jaw_collision_112.stl" />
+    <mesh name="fixed_jaw_collision_113" file="gripper_collision/fixed_jaw_collision_113.stl" />
+    <mesh name="fixed_jaw_collision_114" file="gripper_collision/fixed_jaw_collision_114.stl" />
+    <mesh name="fixed_jaw_collision_115" file="gripper_collision/fixed_jaw_collision_115.stl" />
+    <mesh name="fixed_jaw_collision_116" file="gripper_collision/fixed_jaw_collision_116.stl" />
+    <mesh name="fixed_jaw_collision_117" file="gripper_collision/fixed_jaw_collision_117.stl" />
+    <mesh name="fixed_jaw_collision_118" file="gripper_collision/fixed_jaw_collision_118.stl" />
+    <mesh name="fixed_jaw_collision_119" file="gripper_collision/fixed_jaw_collision_119.stl" />
+    <mesh name="fixed_jaw_collision_120" file="gripper_collision/fixed_jaw_collision_120.stl" />
+    <mesh name="fixed_jaw_collision_121" file="gripper_collision/fixed_jaw_collision_121.stl" />
+    <mesh name="fixed_jaw_collision_122" file="gripper_collision/fixed_jaw_collision_122.stl" />
+    <mesh name="fixed_jaw_collision_123" file="gripper_collision/fixed_jaw_collision_123.stl" />
+    <mesh name="fixed_jaw_collision_124" file="gripper_collision/fixed_jaw_collision_124.stl" />
+    <mesh name="fixed_jaw_collision_125" file="gripper_collision/fixed_jaw_collision_125.stl" />
+    <mesh name="fixed_jaw_collision_126" file="gripper_collision/fixed_jaw_collision_126.stl" />
+    <mesh name="fixed_jaw_collision_127" file="gripper_collision/fixed_jaw_collision_127.stl" />
+    <mesh name="fixed_jaw_collision_128" file="gripper_collision/fixed_jaw_collision_128.stl" />
+    <mesh name="fixed_jaw_collision_129" file="gripper_collision/fixed_jaw_collision_129.stl" />
+    <mesh name="fixed_jaw_collision_130" file="gripper_collision/fixed_jaw_collision_130.stl" />
+    <mesh name="fixed_jaw_collision_131" file="gripper_collision/fixed_jaw_collision_131.stl" />
+    <mesh name="fixed_jaw_collision_132" file="gripper_collision/fixed_jaw_collision_132.stl" />
+    <mesh name="fixed_jaw_collision_133" file="gripper_collision/fixed_jaw_collision_133.stl" />
+    <mesh name="fixed_jaw_collision_134" file="gripper_collision/fixed_jaw_collision_134.stl" />
+    <mesh name="fixed_jaw_collision_135" file="gripper_collision/fixed_jaw_collision_135.stl" />
+    <mesh name="fixed_jaw_collision_136" file="gripper_collision/fixed_jaw_collision_136.stl" />
+    <mesh name="fixed_jaw_collision_137" file="gripper_collision/fixed_jaw_collision_137.stl" />
+    <mesh name="fixed_jaw_collision_138" file="gripper_collision/fixed_jaw_collision_138.stl" />
+    <mesh name="fixed_jaw_collision_139" file="gripper_collision/fixed_jaw_collision_139.stl" />
+    <mesh name="fixed_jaw_collision_140" file="gripper_collision/fixed_jaw_collision_140.stl" />
+    <mesh name="fixed_jaw_collision_141" file="gripper_collision/fixed_jaw_collision_141.stl" />
+    <mesh name="fixed_jaw_collision_142" file="gripper_collision/fixed_jaw_collision_142.stl" />
+    <mesh name="fixed_jaw_collision_143" file="gripper_collision/fixed_jaw_collision_143.stl" />
+    <mesh name="fixed_jaw_collision_144" file="gripper_collision/fixed_jaw_collision_144.stl" />
+    <mesh name="fixed_jaw_collision_145" file="gripper_collision/fixed_jaw_collision_145.stl" />
+    <mesh name="fixed_jaw_collision_146" file="gripper_collision/fixed_jaw_collision_146.stl" />
+    <mesh name="fixed_jaw_collision_147" file="gripper_collision/fixed_jaw_collision_147.stl" />
+    <mesh name="fixed_jaw_collision_148" file="gripper_collision/fixed_jaw_collision_148.stl" />
+    <mesh name="fixed_jaw_collision_149" file="gripper_collision/fixed_jaw_collision_149.stl" />
+    <mesh name="fixed_jaw_collision_150" file="gripper_collision/fixed_jaw_collision_150.stl" />
+    <mesh name="fixed_jaw_collision_151" file="gripper_collision/fixed_jaw_collision_151.stl" />
+    <mesh name="fixed_jaw_collision_152" file="gripper_collision/fixed_jaw_collision_152.stl" />
+    <mesh name="fixed_jaw_collision_153" file="gripper_collision/fixed_jaw_collision_153.stl" />
+    <mesh name="fixed_jaw_collision_154" file="gripper_collision/fixed_jaw_collision_154.stl" />
+    <mesh name="fixed_jaw_collision_155" file="gripper_collision/fixed_jaw_collision_155.stl" />
+    <mesh name="fixed_jaw_collision_156" file="gripper_collision/fixed_jaw_collision_156.stl" />
+    <mesh name="fixed_jaw_collision_157" file="gripper_collision/fixed_jaw_collision_157.stl" />
+    <mesh name="fixed_jaw_collision_158" file="gripper_collision/fixed_jaw_collision_158.stl" />
+    <mesh name="fixed_jaw_collision_159" file="gripper_collision/fixed_jaw_collision_159.stl" />
+    <mesh name="fixed_jaw_collision_160" file="gripper_collision/fixed_jaw_collision_160.stl" />
+    <mesh name="fixed_jaw_collision_161" file="gripper_collision/fixed_jaw_collision_161.stl" />
+    <mesh name="fixed_jaw_collision_162" file="gripper_collision/fixed_jaw_collision_162.stl" />
+    <mesh name="fixed_jaw_collision_163" file="gripper_collision/fixed_jaw_collision_163.stl" />
+    <mesh name="fixed_jaw_collision_164" file="gripper_collision/fixed_jaw_collision_164.stl" />
+    <mesh name="fixed_jaw_collision_165" file="gripper_collision/fixed_jaw_collision_165.stl" />
+    <mesh name="fixed_jaw_collision_166" file="gripper_collision/fixed_jaw_collision_166.stl" />
+    <mesh name="fixed_jaw_collision_167" file="gripper_collision/fixed_jaw_collision_167.stl" />
+    <mesh name="fixed_jaw_collision_168" file="gripper_collision/fixed_jaw_collision_168.stl" />
+    <mesh name="fixed_jaw_collision_169" file="gripper_collision/fixed_jaw_collision_169.stl" />
+    <mesh name="fixed_jaw_collision_170" file="gripper_collision/fixed_jaw_collision_170.stl" />
+    <mesh name="fixed_jaw_collision_171" file="gripper_collision/fixed_jaw_collision_171.stl" />
+    <mesh name="fixed_jaw_collision_172" file="gripper_collision/fixed_jaw_collision_172.stl" />
+    <mesh name="fixed_jaw_collision_173" file="gripper_collision/fixed_jaw_collision_173.stl" />
+    <mesh name="fixed_jaw_collision_174" file="gripper_collision/fixed_jaw_collision_174.stl" />
+    <mesh name="fixed_jaw_collision_175" file="gripper_collision/fixed_jaw_collision_175.stl" />
+    <mesh name="fixed_jaw_collision_176" file="gripper_collision/fixed_jaw_collision_176.stl" />
+    <mesh name="fixed_jaw_collision_177" file="gripper_collision/fixed_jaw_collision_177.stl" />
+    <mesh name="fixed_jaw_collision_178" file="gripper_collision/fixed_jaw_collision_178.stl" />
+    <mesh file="moving_jaw_so101_v1.stl" />
+    <mesh name="moving_jaw_collision_01" file="gripper_collision/moving_jaw_collision_01.stl" />
+    <mesh name="moving_jaw_collision_02" file="gripper_collision/moving_jaw_collision_02.stl" />
+    <mesh name="moving_jaw_collision_03" file="gripper_collision/moving_jaw_collision_03.stl" />
+    <mesh name="moving_jaw_collision_04" file="gripper_collision/moving_jaw_collision_04.stl" />
+    <mesh name="moving_jaw_collision_05" file="gripper_collision/moving_jaw_collision_05.stl" />
+    <mesh name="moving_jaw_collision_06" file="gripper_collision/moving_jaw_collision_06.stl" />
+    <mesh name="moving_jaw_collision_07" file="gripper_collision/moving_jaw_collision_07.stl" />
+    <mesh name="moving_jaw_collision_08" file="gripper_collision/moving_jaw_collision_08.stl" />
+    <mesh name="moving_jaw_collision_09" file="gripper_collision/moving_jaw_collision_09.stl" />
+    <mesh name="moving_jaw_collision_10" file="gripper_collision/moving_jaw_collision_10.stl" />
+    <mesh name="moving_jaw_collision_11" file="gripper_collision/moving_jaw_collision_11.stl" />
+    <mesh name="moving_jaw_collision_12" file="gripper_collision/moving_jaw_collision_12.stl" />
+    <mesh name="moving_jaw_collision_13" file="gripper_collision/moving_jaw_collision_13.stl" />
+    <mesh name="moving_jaw_collision_14" file="gripper_collision/moving_jaw_collision_14.stl" />
+    <mesh name="moving_jaw_collision_15" file="gripper_collision/moving_jaw_collision_15.stl" />
+    <mesh name="moving_jaw_collision_16" file="gripper_collision/moving_jaw_collision_16.stl" />
+    <mesh name="moving_jaw_collision_17" file="gripper_collision/moving_jaw_collision_17.stl" />
+    <mesh name="moving_jaw_collision_18" file="gripper_collision/moving_jaw_collision_18.stl" />
+    <mesh name="moving_jaw_collision_19" file="gripper_collision/moving_jaw_collision_19.stl" />
+    <mesh name="moving_jaw_collision_20" file="gripper_collision/moving_jaw_collision_20.stl" />
+    <mesh name="moving_jaw_collision_21" file="gripper_collision/moving_jaw_collision_21.stl" />
+    <mesh name="moving_jaw_collision_22" file="gripper_collision/moving_jaw_collision_22.stl" />
+    <mesh name="moving_jaw_collision_23" file="gripper_collision/moving_jaw_collision_23.stl" />
+    <mesh name="moving_jaw_collision_24" file="gripper_collision/moving_jaw_collision_24.stl" />
+    <mesh name="moving_jaw_collision_25" file="gripper_collision/moving_jaw_collision_25.stl" />
+    <mesh name="moving_jaw_collision_26" file="gripper_collision/moving_jaw_collision_26.stl" />
+    <mesh name="moving_jaw_collision_27" file="gripper_collision/moving_jaw_collision_27.stl" />
+    <mesh name="moving_jaw_collision_28" file="gripper_collision/moving_jaw_collision_28.stl" />
+    <mesh name="moving_jaw_collision_29" file="gripper_collision/moving_jaw_collision_29.stl" />
+    <mesh name="moving_jaw_collision_30" file="gripper_collision/moving_jaw_collision_30.stl" />
+    <mesh name="moving_jaw_collision_31" file="gripper_collision/moving_jaw_collision_31.stl" />
+    <mesh name="moving_jaw_collision_32" file="gripper_collision/moving_jaw_collision_32.stl" />
+    <mesh name="moving_jaw_collision_33" file="gripper_collision/moving_jaw_collision_33.stl" />
+    <mesh name="moving_jaw_collision_34" file="gripper_collision/moving_jaw_collision_34.stl" />
+    <mesh name="moving_jaw_collision_35" file="gripper_collision/moving_jaw_collision_35.stl" />
+    <mesh name="moving_jaw_collision_36" file="gripper_collision/moving_jaw_collision_36.stl" />
+    <mesh name="moving_jaw_collision_37" file="gripper_collision/moving_jaw_collision_37.stl" />
+    <mesh name="moving_jaw_collision_38" file="gripper_collision/moving_jaw_collision_38.stl" />
+    <mesh name="moving_jaw_collision_39" file="gripper_collision/moving_jaw_collision_39.stl" />
+    <mesh name="moving_jaw_collision_40" file="gripper_collision/moving_jaw_collision_40.stl" />
+    <mesh name="moving_jaw_collision_41" file="gripper_collision/moving_jaw_collision_41.stl" />
+    <mesh name="moving_jaw_collision_42" file="gripper_collision/moving_jaw_collision_42.stl" />
+    <mesh name="moving_jaw_collision_43" file="gripper_collision/moving_jaw_collision_43.stl" />
+    <mesh name="moving_jaw_collision_44" file="gripper_collision/moving_jaw_collision_44.stl" />
+    <mesh name="moving_jaw_collision_45" file="gripper_collision/moving_jaw_collision_45.stl" />
+    <mesh name="moving_jaw_collision_46" file="gripper_collision/moving_jaw_collision_46.stl" />
+    <mesh name="moving_jaw_collision_47" file="gripper_collision/moving_jaw_collision_47.stl" />
+    <mesh name="moving_jaw_collision_48" file="gripper_collision/moving_jaw_collision_48.stl" />
+    <mesh name="moving_jaw_collision_49" file="gripper_collision/moving_jaw_collision_49.stl" />
+    <mesh name="moving_jaw_collision_50" file="gripper_collision/moving_jaw_collision_50.stl" />
+    <mesh name="moving_jaw_collision_51" file="gripper_collision/moving_jaw_collision_51.stl" />
+    <mesh name="moving_jaw_collision_52" file="gripper_collision/moving_jaw_collision_52.stl" />
+    <mesh name="moving_jaw_collision_53" file="gripper_collision/moving_jaw_collision_53.stl" />
+    <mesh name="moving_jaw_collision_54" file="gripper_collision/moving_jaw_collision_54.stl" />
+    <mesh name="moving_jaw_collision_55" file="gripper_collision/moving_jaw_collision_55.stl" />
+    <mesh name="moving_jaw_collision_56" file="gripper_collision/moving_jaw_collision_56.stl" />
+    <mesh name="moving_jaw_collision_57" file="gripper_collision/moving_jaw_collision_57.stl" />
+    <mesh name="moving_jaw_collision_58" file="gripper_collision/moving_jaw_collision_58.stl" />
+    <mesh name="moving_jaw_collision_59" file="gripper_collision/moving_jaw_collision_59.stl" />
+    <mesh name="moving_jaw_collision_60" file="gripper_collision/moving_jaw_collision_60.stl" />
+    <mesh name="moving_jaw_collision_61" file="gripper_collision/moving_jaw_collision_61.stl" />
+    <mesh name="moving_jaw_collision_62" file="gripper_collision/moving_jaw_collision_62.stl" />
+    <mesh name="moving_jaw_collision_63" file="gripper_collision/moving_jaw_collision_63.stl" />
+    <mesh name="moving_jaw_collision_64" file="gripper_collision/moving_jaw_collision_64.stl" />
+    <mesh name="moving_jaw_collision_65" file="gripper_collision/moving_jaw_collision_65.stl" />
+    <mesh name="moving_jaw_collision_66" file="gripper_collision/moving_jaw_collision_66.stl" />
+    <mesh name="moving_jaw_collision_67" file="gripper_collision/moving_jaw_collision_67.stl" />
+    <mesh name="moving_jaw_collision_68" file="gripper_collision/moving_jaw_collision_68.stl" />
+    <mesh name="moving_jaw_collision_69" file="gripper_collision/moving_jaw_collision_69.stl" />
+    <mesh name="moving_jaw_collision_70" file="gripper_collision/moving_jaw_collision_70.stl" />
+    <mesh name="moving_jaw_collision_71" file="gripper_collision/moving_jaw_collision_71.stl" />
+    <mesh name="moving_jaw_collision_72" file="gripper_collision/moving_jaw_collision_72.stl" />
+    <mesh name="moving_jaw_collision_73" file="gripper_collision/moving_jaw_collision_73.stl" />
+    <mesh name="moving_jaw_collision_74" file="gripper_collision/moving_jaw_collision_74.stl" />
+    <mesh name="moving_jaw_collision_75" file="gripper_collision/moving_jaw_collision_75.stl" />
+    <mesh name="moving_jaw_collision_76" file="gripper_collision/moving_jaw_collision_76.stl" />
+    <mesh name="moving_jaw_collision_77" file="gripper_collision/moving_jaw_collision_77.stl" />
+    <mesh name="moving_jaw_collision_78" file="gripper_collision/moving_jaw_collision_78.stl" />
+    <mesh name="moving_jaw_collision_79" file="gripper_collision/moving_jaw_collision_79.stl" />
+    <mesh name="moving_jaw_collision_80" file="gripper_collision/moving_jaw_collision_80.stl" />
+    <mesh name="moving_jaw_collision_81" file="gripper_collision/moving_jaw_collision_81.stl" />
+    <mesh name="moving_jaw_collision_82" file="gripper_collision/moving_jaw_collision_82.stl" />
+    <mesh name="moving_jaw_collision_83" file="gripper_collision/moving_jaw_collision_83.stl" />
+    <mesh name="moving_jaw_collision_84" file="gripper_collision/moving_jaw_collision_84.stl" />
+    <mesh name="moving_jaw_collision_85" file="gripper_collision/moving_jaw_collision_85.stl" />
+    <mesh name="moving_jaw_collision_86" file="gripper_collision/moving_jaw_collision_86.stl" />
+    <mesh name="moving_jaw_collision_87" file="gripper_collision/moving_jaw_collision_87.stl" />
+    <mesh name="moving_jaw_collision_88" file="gripper_collision/moving_jaw_collision_88.stl" />
+    <mesh name="moving_jaw_collision_89" file="gripper_collision/moving_jaw_collision_89.stl" />
+    <mesh name="moving_jaw_collision_90" file="gripper_collision/moving_jaw_collision_90.stl" />
+    <mesh name="moving_jaw_collision_91" file="gripper_collision/moving_jaw_collision_91.stl" />
+    <mesh name="moving_jaw_collision_92" file="gripper_collision/moving_jaw_collision_92.stl" />
+    <mesh name="moving_jaw_collision_93" file="gripper_collision/moving_jaw_collision_93.stl" />
+    <mesh name="moving_jaw_collision_94" file="gripper_collision/moving_jaw_collision_94.stl" />
+    <mesh name="moving_jaw_collision_95" file="gripper_collision/moving_jaw_collision_95.stl" />
+    <mesh name="moving_jaw_collision_96" file="gripper_collision/moving_jaw_collision_96.stl" />
+    <mesh name="moving_jaw_collision_97" file="gripper_collision/moving_jaw_collision_97.stl" />
+    <mesh name="moving_jaw_collision_98" file="gripper_collision/moving_jaw_collision_98.stl" />
+    <mesh name="moving_jaw_collision_99" file="gripper_collision/moving_jaw_collision_99.stl" />
+    <mesh name="moving_jaw_collision_100" file="gripper_collision/moving_jaw_collision_100.stl" />
+    <mesh name="moving_jaw_collision_101" file="gripper_collision/moving_jaw_collision_101.stl" />
+    <mesh name="moving_jaw_collision_102" file="gripper_collision/moving_jaw_collision_102.stl" />
+    <mesh name="moving_jaw_collision_103" file="gripper_collision/moving_jaw_collision_103.stl" />
+    <mesh name="moving_jaw_collision_104" file="gripper_collision/moving_jaw_collision_104.stl" />
+    <mesh name="moving_jaw_collision_105" file="gripper_collision/moving_jaw_collision_105.stl" />
+    <mesh name="moving_jaw_collision_106" file="gripper_collision/moving_jaw_collision_106.stl" />
+    <mesh name="moving_jaw_collision_107" file="gripper_collision/moving_jaw_collision_107.stl" />
+    <mesh name="moving_jaw_collision_108" file="gripper_collision/moving_jaw_collision_108.stl" />
+    <mesh name="moving_jaw_collision_109" file="gripper_collision/moving_jaw_collision_109.stl" />
+    <mesh name="moving_jaw_collision_110" file="gripper_collision/moving_jaw_collision_110.stl" />
+    <mesh name="moving_jaw_collision_111" file="gripper_collision/moving_jaw_collision_111.stl" />
+    <mesh name="moving_jaw_collision_112" file="gripper_collision/moving_jaw_collision_112.stl" />
+    <mesh name="moving_jaw_collision_113" file="gripper_collision/moving_jaw_collision_113.stl" />
+    <mesh name="moving_jaw_collision_114" file="gripper_collision/moving_jaw_collision_114.stl" />
+    <mesh name="moving_jaw_collision_115" file="gripper_collision/moving_jaw_collision_115.stl" />
+    <mesh name="moving_jaw_collision_116" file="gripper_collision/moving_jaw_collision_116.stl" />
+    <mesh name="moving_jaw_collision_117" file="gripper_collision/moving_jaw_collision_117.stl" />
+    <mesh name="moving_jaw_collision_118" file="gripper_collision/moving_jaw_collision_118.stl" />
+    <mesh name="moving_jaw_collision_119" file="gripper_collision/moving_jaw_collision_119.stl" />
+    <mesh file="base_motor_holder_so101_v1.stl" />
+    <mesh file="upper_arm_so101_v1.stl" />
+    <mesh file="wrist_roll_pitch_so101_v2.stl" />
+    <mesh file="under_arm_so101_v1.stl" />
+    <mesh file="rotation_pitch_so101_v1.stl" />
+    <mesh file="motor_holder_so101_wrist_v1.stl" />
+    <mesh file="sts3215_03a_no_horn_v1.stl" />
+    <mesh file="base_so101_v2.stl" />
+    <material name="base_motor_holder_so101_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="base_so101_v2_material" rgba="1 0.82 0.12 1" />
+    <material name="sts3215_03a_v1_material" rgba="0.1 0.1 0.1 1" />
+    <material name="waveshare_mounting_plate_so101_v2_material" rgba="1 0.82 0.12 1" />
+    <material name="motor_holder_so101_base_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="rotation_pitch_so101_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="upper_arm_so101_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="under_arm_so101_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="motor_holder_so101_wrist_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="sts3215_03a_no_horn_v1_material" rgba="0.1 0.1 0.1 1.0" />
+    <material name="wrist_roll_pitch_so101_v2_material" rgba="1 0.82 0.12 1" />
+    <material name="wrist_roll_follower_so101_v1_material" rgba="1 0.82 0.12 1" />
+    <material name="moving_jaw_so101_v1_material" rgba="1 0.82 0.12 1" />
+  </asset>
+  <actuator>
+    <position class="sts3215" name="shoulder_pan" joint="shoulder_pan" forcerange="-3.35 3.35" ctrlrange="-1.91986 1.91986" />
+    <position class="sts3215" name="shoulder_lift" joint="shoulder_lift" forcerange="-3.35 3.35" ctrlrange="-1.74533 1.74533" />
+    <position class="sts3215" name="elbow_flex" joint="elbow_flex" forcerange="-3.35 3.35" ctrlrange="-1.69 1.69" />
+    <position class="sts3215" name="wrist_flex" joint="wrist_flex" forcerange="-3.35 3.35" ctrlrange="-1.65806 1.65806" />
+    <position class="sts3215" name="wrist_roll" joint="wrist_roll" forcerange="-3.35 3.35" ctrlrange="-2.74385 2.84121" />
+    <position class="sts3215" name="gripper" joint="gripper" forcerange="-3.35 3.35" ctrlrange="-0.17453 1.74533" />
+  </actuator>
+  <equality />
+</mujoco>
